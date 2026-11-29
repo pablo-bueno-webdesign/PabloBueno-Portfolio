@@ -2,7 +2,7 @@
 
 Portfolio web de Pablo Bueno, diseñador digital y web. Presenta proyectos, servicios, referencias visuales, experiencia y vías de contacto.
 
-![Portada del portfolio](assets/images/readme/home.png)
+![Portada del portfolio](/assets/readme/home.png)
 
 ## Contenido
 
@@ -15,7 +15,7 @@ Portfolio web de Pablo Bueno, diseñador digital y web. Presenta proyectos, serv
 
 El diseño es responsive, con versión de escritorio y móvil (incluido menú desplegable).
 
-![Página de proyecto](assets/images/readme/proyecto.png)
+![Página de proyecto](/assets/readme/proyecto.png)
 
 ## Tecnologías
 
