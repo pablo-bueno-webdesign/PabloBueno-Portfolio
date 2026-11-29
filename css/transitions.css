@@ -1,0 +1,59 @@
+@view-transition {
+    navigation: auto;
+}
+
+.Header {
+    view-transition-name: header;
+}
+
+
+/* ANIMACION DE TRANSICIÓN */
+
+::view-transition-group(mwm-img),
+::view-transition-group(fer-img),
+::view-transition-group(dnd-img) {
+    animation-duration: 0.6s;
+    animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* ::view-transition-old(mwm-img),
+::view-transition-new(mwm-img),
+::view-transition-old(fer-img),
+::view-transition-new(fer-img),
+::view-transition-old(dnd-img),
+::view-transition-new(dnd-img) {
+    height: 100%;
+    object-fit: cover;
+} */
+
+/* PA QUE NO SE DUPLIQUEN LAS IMG EN LA TRANSICION */
+
+::view-transition-old(mwm-img),
+::view-transition-old(fer-img),
+::view-transition-old(dnd-img) {
+    animation: none;
+    opacity: 0;
+}
+
+::view-transition-new(mwm-img),
+::view-transition-new(fer-img),
+::view-transition-new(dnd-img) {
+    animation: none;
+}
+
+
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation-duration: 0.35s;
+}
+
+
+/* ELIMINA LA ANIMACION :( - ACCESIBILIDAD...  */
+
+@media (prefers-reduced-motion: reduce) {
+    ::view-transition-group(*),
+    ::view-transition-old(*),
+    ::view-transition-new(*) {
+        animation: none !important;
+    }
+}

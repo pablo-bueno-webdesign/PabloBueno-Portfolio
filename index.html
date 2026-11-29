@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="css/reset.css">
     <link rel="stylesheet" href="css/index.css">
+    <link rel="stylesheet" href="css/transitions.css">
     <link rel="icon" type="image/x-icon" href="./assets/logos/web-icon.ico">
     <link rel="preload" href="assets/fonts/Aspekta/AspektaVF.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="assets/fonts/DepartureMono-1.500/DepartureMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
@@ -14,7 +15,7 @@
 </head>
 <body>
 
-    <section class="Hero">
+    <section class="Hero" id="Hero" style="view-transition-name: hero">
 
         <div class="Hero-wrapper">
             <h1 class="Hero-name">
@@ -37,55 +38,61 @@
         <span class="Hero-scroll">Scroll ↓</span>
     </section>
 
-    <header class="Header">
-        <img src="./assets/logos/logo-pablobueno-h.svg" alt="#" class="Header-logo" title="Logo Pablo Bueno">
+    <header class="Header" style="view-transition-name: header">
+        <a href="#Hero">
+            <img src="./assets/logos/logo-pablobueno-h.svg" alt="#" class="Header-logo" title="Logo Pablo Bueno">
+        </a>
         <p class="Header-jobs">Digital Design · Web Design</p>
             <!-- Animación de escritura/corrección del texto -->
-        <button class="Header-button">Contacto|</button>
+        <a href="#contact" class="Header-button">Contacto|</a>
     </header>
 
     <main>
 
         <!-- PROJECT CAROUSEL -->
         
-        <div class="ProjectCarousel">
+        <div class="CarouselPin">
+            <div class="ProjectCarousel" id="ProjectCarousel">
 
-            <section class="Project-slide">
-                <img src="./assets/images/musicWaveMag/mwm_img_01.jpg" alt="#" class="Project-img" title="Music Wave Mag - Revista digital de música electrónica">
-                
-                <div class="Project-info">
-                    <h2 class="info-title">Music Wave Mag</h2>
-                    <p class="info-description">Revista digital de música electrónica</p>
+                <section class="Project-slide">
+                    <img src="./assets/images/musicWaveMag/mwm_img_01.jpg" style="view-transition-name: mwm" alt="#" class="Project-img" title="Music Wave Mag - Revista digital de música electrónica">
+                    
+                    <div class="Project-info">
+                        <h2 class="info-title">Music Wave Mag</h2>
+                        <p class="info-description">Revista digital de música electrónica</p>
+                    </div>
+
+                </section>
+
+                <section class="Project-slide">
+                    <img src="./assets/images/rugby/fer_img_02.jpg" style="view-transition-name: fer-img" alt="#" class="Project-img" title="Real Federación de Rugby - Diseño de creatividades">
+                    
+                    <div class="Project-info">
+                        <h2 class="info-title">Real Federación de Rugby</h2>
+                        <p class="info-description">Diseño de carteleria y creatividades para redes sociales</p>
+                    </div>
+
+                </section>
+
+                <section class="Project-slide">
+                    <img src="./assets/images/dondeEstas/dnd_img_03.jpg" style="view-transition-name: dnd-img" alt="#" class="Project-img" title="Videoclip 'Donde estás' ">
+                    
+                    <a href="./projects/donde-estas.html" class="Project-link">
+                        <div class="Project-info">
+                            <h2 class="info-title">Videoclip “Dónde Estás”</h2>
+                            <p class="info-description">Producción ejecutiva y composición musical</p>
+                        </div>
+                    </a>
+
+                </section>
+
+                <div class="Buttons">
+                    <button class="button-style button button-left">←</button>
+                    <p class="button-style button-page">01 / 03</p>
+                    <button class="button-style button button-right">→</button>
                 </div>
 
-            </section>
-
-            <section class="Project-slide">
-                <img src="./assets/images/rugby/fer_img_02.jpg" alt="#" class="Project-img" title="Real Federación de Rugby - Diseño de creatividades">
-                
-                <div class="Project-info">
-                    <h2 class="info-title">Real Federación de Rugby</h2>
-                    <p class="info-description">Diseño de carteleria y creatividades para redes sociales</p>
-                </div>
-
-            </section>
-
-            <section class="Project-slide">
-                <img src="./assets/images/dondeEstas/dnd_img_03.jpg" alt="#" class="Project-img" title="Videoclip 'Donde estás' ">
-                
-                <div class="Project-info">
-                    <h2 class="info-title">Videoclip “Dónde Estás”</h2>
-                    <p class="info-description">Producción ejecutiva y composición musical</p>
-                </div>
-
-            </section>
-
-            <div class="Buttons">
-                <button class="button-style button button-left">←</button>
-                <p class="button-style button-page">01 / 03</p>
-                <button class="button-style button button-right">→</button>
             </div>
-
         </div>
             
         <!-- /PROJECT CAROUSEL -->
@@ -358,7 +365,7 @@
 
         <!-- CONTACT -->
 
-        <section class="Contact">
+        <section class="Contact" id="contact">
 
             <div class="Contact-info">
                 <h2 class="contact-title">¿Hablamos?</h2>
@@ -431,7 +438,7 @@
     <footer class="Footer">
         <p class="footer-copy">© 2026 Pablo Bueno</p>
         <p class="footer-local">Madrid · 18:42 hora local</p>
-        <a href="#" class="footer-top">Volver arriba ↑</a>
+        <a href="#Hero" class="footer-top">Volver arriba ↑</a>
     </footer>    
 </body>
 </html>

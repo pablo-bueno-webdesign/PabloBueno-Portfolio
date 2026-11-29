@@ -3,7 +3,8 @@
 :root{
     font-size : 100% ;                  
     font-family: system-ui, sans-serif; 
-    scroll-behavior : smooth ;    
+    scroll-behavior : smooth ;
+    scroll-snap-type: y proximity;
 }
 *{
     margin:0;

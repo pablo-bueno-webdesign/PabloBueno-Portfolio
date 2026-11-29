@@ -123,8 +123,10 @@ body {
     position: fixed;
     z-index: 2;
 
-    top: 20px;
-    left: 25%;
+    top: 2vh;
+    left: 0;
+    right: 0;
+    margin-inline: auto;
 
     display: flex;
     align-items: center;
@@ -133,7 +135,8 @@ body {
     
     width: 50%;
     min-width: 720px;
-    height: 62px;
+    height: 7vh;
+    min-height: 50px;
     padding: 0 8px 0 22px;
 
     background: var(--white-primary-50);
@@ -155,7 +158,8 @@ body {
     }
     .Header-button{
         font-family: var(--font-mono);
-        height: 46px;
+        height: 5vh;
+        min-height: 40px;
         padding: 0 20px;
         display: flex;
         align-items: center;
@@ -167,7 +171,7 @@ body {
         background: rgba(255, 255, 255, 0.6);
         -webkit-backdrop-filter: blur(9px);
         backdrop-filter: blur(9px);
-        box-shadow: 0 8px 30px rgba(2, 10, 18, 0.06),/* sombra exterior */inset 0 1px 0 rgba(255, 255, 255, 0.9); /* brillo del borde superior */
+        box-shadow: 0 8px 30px rgba(2, 10, 18, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.9);
 
     }
 }
@@ -213,11 +217,22 @@ body {
 
 /* Carousel */
 
+.CarouselPin {
+    height: 150dvh;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;   
+}
+
 .ProjectCarousel {
-    background-color: #555555;
-    position: relative;
+
+    /* position: relative; */ 
+    position: sticky;
+    top: 0;
+    height: 100dvh;
 
     min-height: 100vh;
+
+    scroll-snap-type: y mandatory;
 
     .Project-slide {
         position: absolute;

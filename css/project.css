@@ -1,13 +1,14 @@
 
-/* Projects detailed */
 
 .ProjectDetails {
+    position: fixed;
     display: flex;
     justify-content: center;
-    /* align-items: center; */
     gap: 1rem;
-
-    padding: 1rem;
+    height: 86vh;
+    top: 10vh;
+    padding: 1rem 1rem;
+    box-sizing: content-box;
 
     .Project-style {
         background: var(--white-primary-50);
@@ -16,16 +17,21 @@
         backdrop-filter: blur(9px);
         box-shadow: 0 0 20px rgba(0, 0, 0, 0.15);
         border-radius: var(--border-radius-xl);
-        padding: 1rem;  
+        padding: 1rem;
     }
 
     .ProjectData {
         display: flex;
         flex-direction: column;
         justify-content: space-between;
-        gap: 1.5rem; 
-
+        gap: 1.5rem;
         width: calc(45% - 1rem);
+        height: 100%;
+        overflow-y: auto;
+
+        /* Barra de scroll desactivada */
+        scrollbar-width: none;
+        -ms-overflow-style: none;
         .ProjectData-wrapper {
             display: flex;
             flex-direction: column;
@@ -77,14 +83,22 @@
     .ProjectGallery {
         display: grid;
         grid-template-columns: repeat(2, 1fr);
+        /* align-content: start; */
         gap: 1rem;
-
         width: calc(55% - 1rem);
+        height: 100%;
+        min-height: 0; 
+        overscroll-behavior: contain;
+        overflow-y: auto;
+        /* Barra de scroll desactivada */
+        scrollbar-width: none;
+        -ms-overflow-style: none;
         .ProjectGallery-img {
-            background-color: lightseagreen;
             border-radius: var(--border-radius-md);
-            min-height: 300px;
             object-fit: cover;
+            width: 100%;
+            height: 100%;
+
         }
         .main-img {
             grid-column: span 2;

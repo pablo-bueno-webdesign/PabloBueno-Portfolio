@@ -6,10 +6,22 @@
     <link rel="stylesheet" href="../css/reset.css">
     <link rel="stylesheet" href="../css/index.css">
     <link rel="stylesheet" href="../css/project.css">
+    <link rel="stylesheet" href="../css/transitions.css">
     <link rel="icon" type="image/x-icon" href="../assets/logos/web-icon.ico">
+    <link rel="preload" href="assets/fonts/Aspekta/AspektaVF.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/DepartureMono-1.500/DepartureMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
     <title>Pablo Bueno</title>
 </head>
 <body>
+
+    <header class="Header" style="view-transition-name: header">
+        <a href="../index.html#Hero">
+            <img src="../assets/logos/logo-pablobueno-h.svg" alt="#" class="Header-logo" title="Logo Pablo Bueno">
+        </a>
+        <p class="Header-jobs">Digital Design · Web Design</p>
+            <!-- Animación de escritura/corrección del texto -->
+        <button class="Header-button">Contacto|</button>
+    </header>
     
     <main>
     <!-- PROJECT DETAILS - Videoclip Donde estas -->
@@ -17,7 +29,8 @@
         <div class="ProjectDetails">
             <section class="ProjectData Project-style">
                 <div class="ProjectData-wrapper">
-                    <button class="ProjectData-BackButton"> &lt; Otros Proyectos|</button>
+
+                    <a href="../index.html#ProjectCarousel" class="ProjectData-BackButton"> &lt; Otros Proyectos|</a>
                     <h2 class="ProjectData-title">Videoclip “Dónde Estás”</h2>
 
                     <div class="ProjectData-description-wrapper">
@@ -58,9 +71,11 @@
             </section>
 
             <div class="ProjectGallery Project-style">
-                <img src="../assets/images/dondeEstas/dnd_img_03.jpg" alt="#" class="ProjectGallery-img main-img" title="Making of montaña">
+                <img src="../assets/images/dondeEstas/dnd_img_03.jpg" alt="#" class="ProjectGallery-img main-img" style="view-transition-name: dnd-img" title="Making of montaña">
                 <img src="../assets/images/dondeEstas/dnd_img_01.jpg" alt="#" class="ProjectGallery-img" title="Making of vestido">
                 <img src="../assets/images/dondeEstas/dnd_img_05.jpg" alt="#" class="ProjectGallery-img" title="Making of bosque">
+                <img src="../assets/images/dondeEstas/dnd_img_02.jpg" alt="#" class="ProjectGallery-img" title="Making of lago nudo">
+                <img src="../assets/images/dondeEstas/dnd_img_04.jpg" alt="#" class="ProjectGallery-img" title="Making of lago correr">
             </div>
 
         </div>
