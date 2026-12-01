@@ -145,17 +145,24 @@ body {
     backdrop-filter: blur(9px);
     box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
     border-radius: var(--border-radius-full);
+    .Header-list {
+        display: flex;
+        gap: 1rem;
+        font-family: var(--font-mono);
+        font-size: var(--font-size-xs);
+        color: var(--black-secondary);
+    }
 
     .Header-logo {
         /* border: solid 1px red; */
         width: 8rem;
         max-height: 50%;
     }
-    .Header-jobs {
+    /* .Header-jobs {
         font-family: var(--font-mono);
         font-size: var(--font-size-xs);
         color: var(--black-secondary);
-    }
+    } */
     .Header-button{
         font-family: var(--font-mono);
         height: 5vh;

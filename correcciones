@@ -1,0 +1,41 @@
+¡Hola Pablo! Te paso feedback:
+
+- La estructura tiene index.html y los CSS organizados. Revisa los nombres de archivos y carpetas: utiliza minúsculas,
+guiones y nombres descriptivos, por ejemplo musicWaveMag → music-wave-mag. Actualiza las rutas al renombrarlos.
+CORREGIDO
+
+
+- La web tiene una línea visual coherente, pero hay elementos pendientes: las dos imágenes de servicios tienen src="#" y
+no cargan.
+EN PROCESO
+
+- todavía no hay media queries. En móvil la cabecera tiene un ancho mínimo de 720px, varias columnas no se adaptan y
+aparece scroll horizontal. Revisa también que el panel de inspiración no recorte contenido inaccesible.
+EN PROCESO
+
+- El carrusel superpone los tres proyectos y sus flechas no funcionan todavía. También están pendientes los botones de
+contacto, copiar y volver a proyectos; el formulario aún no tiene un destino de envío configurado.
+EN PROCESO - esperando a js
+
+- En index.html, cambia lang="en" por lang="es". Tienes favicon, pero faltan la descripción y las etiquetas .
+CORREGIDO
+
+- Hay un solo h1, ¡bien!, pero su imagen tiene alt="#": utiliza un texto descriptivo como alt="Pablo Bueno". Revisa
+también las demás imágenes y la jerarquía: en Experiencia y Formación pasas de h2 a h5.
+CORREGIDO. Jerarquia de H2 a H5 corregida previamente en el proyecto de github.
+
+- La cabecera no tiene nav. Puedes añadir navegación con enlaces a las secciones, usando nav > ul > li > a. Las
+habilidades, servicios y experiencias también podrían organizarse como listas ul > li.
+
+- Evita colocar un p dentro de un span, como ocurre en las habilidades: usa directamente el texto en el elemento de la
+lista.
+CORREGIDO EN GITHUB
+
+- En index.css ya utilizas variables y no hay !important, ¡bien! Aún quedan colores escritos directamente y se usan
+variables sin definir, como --line-color y --border-radius-sm.
+NO HE BORRADO NINGUNA VARIABLE PORQUE YA USO TODAS
+
+- Hay medidas relativas, pero todavía no alcanzan el 80 % de la rúbrica. Además, la nomenclatura se aproxima a SUITCSS,
+aunque mezcla nombres como ProjectData-title, description-text y main-img. Elige una convención y mantenla: por ejemplo,
+ProjectData-title y ProjectData-description para elementos del mismo componente.
+EN PROCESO
