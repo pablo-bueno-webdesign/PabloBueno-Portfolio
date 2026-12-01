@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="css/reset.css">
     <link rel="stylesheet" href="css/index.css">
     <link rel="stylesheet" href="css/transitions.css">
-    <link rel="icon" type="image/x-icon" href="./assets/logos/web-icon.ico">
+    <link rel="icon" alt="icono-pablobueno" type="image/x-icon" href="./assets/logos/web-icon.ico" title="Favicon Pablo Bueno">
     <link rel="preload" href="assets/fonts/Aspekta/AspektaVF.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="assets/fonts/DepartureMono-1.500/DepartureMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
     
@@ -19,14 +19,14 @@
 
         <div class="Hero-wrapper">
             <h1 class="Hero-name">
-                <img src="./assets/logos/logo-pablobueno.svg" alt="#" class="Hero-name-logo">
+                <img src="./assets/logos/logo-pablobueno.svg" alt="Logo Pablo Bueno" class="Hero-name-logo" title="Pablo Bueno">
             </h1>
             <div class="Hero-anim">
                 <!-- Animación: Loop de imagenes de scale 0 a scale 1 - Idea de hacer algo visualmente más llamativo y técnico (IA?) -->
-                <img src="./assets/images/dondeEstas/dnd_img_02.jpg" alt="#" class="hero-anim-img">
-                <img src="./assets/images/musicWaveMag/mwm_img_05.jpg" alt="#" class="hero-anim-img">
-                <img src="./assets/images/rugby/fer_img_06.jpg" alt="#" class="hero-anim-img">
-                <img src="./assets/images/dondeEstas/dnd_img_02.jpg" alt="#" class="hero-anim-img">
+                <img src="./assets/images/hero/donde-estas-montana.jpg" alt="Escena montaña" class="hero-anim-img" title="Montaña">
+                <img src="./assets/images/hero/fer-mockup-iphone-flota.jpg" alt="Mockup iPhone flotando" class="hero-anim-img" title="iPhone flotando">
+                <img src="./assets/images/hero/mwm-mockup-revista.jpg" alt="Mockup revista impresa" class="hero-anim-img" title="Revista impresa">
+                <img src="./assets/images/hero/donde-estas-venda.jpg" alt="Escena venda" class="hero-anim-img" title="Venda">
             </div>
             <div class="Hero-jobs">
                 <span class="job">Digital Design</span>
@@ -40,7 +40,7 @@
 
     <header class="Header" style="view-transition-name: header">
         <a href="#Hero">
-            <img src="./assets/logos/logo-pablobueno-h.svg" alt="#" class="Header-logo" title="Logo Pablo Bueno">
+            <img src="./assets/logos/logo-pablobueno-h.svg" alt="Logo Pablo Bueno horizontal" class="Header-logo" title="Pablo Bueno">
         </a>
         <p class="Header-jobs">Digital Design · Web Design</p>
             <!-- Animación de escritura/corrección del texto -->
@@ -55,7 +55,7 @@
             <div class="ProjectCarousel" id="ProjectCarousel">
 
                 <section class="Project-slide">
-                    <img src="./assets/images/musicWaveMag/mwm_img_01.jpg" style="view-transition-name: mwm" alt="#" class="Project-img" title="Music Wave Mag - Revista digital de música electrónica">
+                    <img src="./assets/images/music-wave-mag/mwm-mockup-landing-page.jpg" style="view-transition-name: mwm" alt="Mockup landing page" class="Project-img" title="Landing page">
                     
                     <div class="Project-info">
                         <h2 class="info-title">Music Wave Mag</h2>
@@ -65,7 +65,7 @@
                 </section>
 
                 <section class="Project-slide">
-                    <img src="./assets/images/rugby/fer_img_02.jpg" style="view-transition-name: fer-img" alt="#" class="Project-img" title="Real Federación de Rugby - Diseño de creatividades">
+                    <img src="./assets/images/federacion-esp-rugby/fer-mockup-mupi-kiosko.jpg" style="view-transition-name: fer-img" alt="Mockup mupi kiosko" class="Project-img" title="Mupi kiosko">
                     
                     <div class="Project-info">
                         <h2 class="info-title">Real Federación de Rugby</h2>
@@ -75,7 +75,7 @@
                 </section>
 
                 <section class="Project-slide">
-                    <img src="./assets/images/dondeEstas/dnd_img_03.jpg" style="view-transition-name: dnd-img" alt="#" class="Project-img" title="Videoclip 'Donde estás' ">
+                    <img src="./assets/images/donde-estas/donde-estas-montana.jpg" style="view-transition-name: dnd-img" alt="Escena montaña" class="Project-img" title="Montaña">
                     
                     <a href="./projects/donde-estas.html" class="Project-link">
                         <div class="Project-info">
@@ -185,19 +185,19 @@
 
                 <div class="InspoPanel-row">
                     <article class="InspoPanel-project project-lg">
-                        <video src="./assets/images/panel-inspo/videos/phantom-land.webm" class="project-art" autoplay muted loop playsinline></video>
+                        <video src="./assets/images/panel-inspo/videos/phantom-land.webm" class="project-art" title="Phantom Studios" aria-label="Web Phantom Studios" autoplay muted loop playsinline></video>
                         <h3 class="project-title">Phantom Studios</h3>
                         <p class="project-description">Phantom · Londres y Auckland</p>
                         <p class="project-type">Web</p>
                     </article>
                     <article class="InspoPanel-project project-md">
-                        <img src="./assets/images/panel-inspo/amnesiaibiza.jpg" alt="" class="project-art" title="Logo Amnesia Ibiza">
+                        <img src="./assets/images/panel-inspo/amnesia-ibiza.jpg" alt="Diseño gráfico Amnesia Ibiza" class="project-art" title="Amnesia Ibiza">
                         <h3 class="project-title">Amnesia Ibiza</h3>
                         <p class="project-description">@amnesiaibiza</p>
                         <p class="project-type">Música</p>
                     </article>
                     <article class="InspoPanel-project project-lg">
-                        <img src="./assets/images/panel-inspo/VivaVicFestibal2022.webp" alt="" class="project-art" title="Música Viva Vic Festival 2022">
+                        <img src="./assets/images/panel-inspo/viva-vic-festival-22.webp" alt="Dirección arte Música Viva Vic Festival 2022" class="project-art" title="Viva Vic Festival 2022">
                         <h3 class="project-title">Música Viva Vic Festival 2022</h3>
                         <p class="project-description">Quim Marin</p>
                         <p class="project-type">Dirección de arte</p>
@@ -208,19 +208,19 @@
 
                 <div class="InspoPanel-row">
                     <article class="InspoPanel-project project-md">
-                        <img src="./assets/images/panel-inspo/tugg.webp" alt="" class="project-art" title="Tugg">
+                        <img src="./assets/images/panel-inspo/tugg.webp" alt="Branding Tugg, Kurppa Hosk" class="project-art" title="Tugg">
                         <h3 class="project-title">Tugg</h3>
                         <p class="project-description">Kurppa Hosk</p>
                         <p class="project-type">Branding</p>
                     </article>
                     <article class="InspoPanel-project project-lg">
-                        <video src="./assets/images/panel-inspo/videos/national-geographic.webm" class="project-art" title="Into the Amazon" autoplay muted loop playsinline></video>
+                        <video src="./assets/images/panel-inspo/videos/national-geographic.webm" class="project-art" title="Into the Amazon" aria-label="Web Into the Amazon, National Geographic" autoplay muted loop playsinline></video>
                         <h3 class="project-title">Into the Amazon</h3>
                         <p class="project-description">National Geographic · Gladeye</p>
                         <p class="project-type">Web</p>
                     </article>
                     <article class="InspoPanel-project project-sm">
-                        <img src="./assets/images/panel-inspo/pppanik.jpg" alt="" class="project-art" title="pali">
+                        <img src="./assets/images/panel-inspo/pppanik.jpg" alt="Arte digital pali" class="project-art" title="pali">
                         <h3 class="project-title">pali</h3>
                         <p class="project-description">@pppanik</p>
                         <p class="project-type">Arte digital</p>
@@ -231,19 +231,19 @@
 
                 <div class="InspoPanel-row">
                     <article class="InspoPanel-project project-sm">
-                        <img src="./assets/images/panel-inspo/antoncreations.jpg" alt="" class="project-art" title="Anton Burmistrov">
+                        <img src="./assets/images/panel-inspo/anton-creations.jpg" alt="Arte digital Anton Burmistrov" class="project-art" title="Anton Burmistrov">
                         <h3 class="project-title">Anton Burmistrov</h3>
                         <p class="project-description">@antoncreations</p>
                         <p class="project-type">Arte digital</p>
                     </article>
                     <article class="InspoPanel-project project-lg">
-                        <video src="./assets/images/panel-inspo/videos/unifiers-of-japan.webm" class="project-art" title="Unifiers of Japan" autoplay muted loop playsinline></video>
+                        <video src="./assets/images/panel-inspo/videos/unifiers-of-japan.webm" class="project-art" title="Unifiers of Japan" aria-label="Web Unifiers of Japan" autoplay muted loop playsinline></video>
                         <h3 class="project-title">Unifiers of Japan</h3>
                         <p class="project-description">unifiersofjapan.framer.website</p>
                         <p class="project-type">Web</p>
                     </article>
                     <article class="InspoPanel-project project-md">
-                        <img src="./assets/images/panel-inspo/Superlative.webp" alt="" class="project-art" title="Superlative">
+                        <img src="./assets/images/panel-inspo/superlative.webp" alt="Branding Superlative, Kurppa Hosk" class="project-art" title="Superlative">
                         <h3 class="project-title">Superlative</h3>
                         <p class="project-description">Kurppa Hosk</p>
                         <p class="project-type">Branding</p>
@@ -261,7 +261,7 @@
         <div class="AboutPage">
 
             <div class="About-profile">
-                <img src="./assets/images/photo-pabloBueno.webp" alt="" class="About-photo" title="Pablo Bueno Retrato">
+                <img src="./assets/images/pablo-bueno-perfil.webp" alt="Foto perfil Pablo Bueno" class="About-photo" title="Pablo Bueno">
                 <div class="About-badge">
                     <div class="badge-dot"></div>
                     <p class="badge-text">Disponible para proyectos</p>
@@ -280,7 +280,7 @@
                     <h2 class="AboutExp-title">Experiencia</h2>
 
                     <article class="AboutExp-job">
-                        <img src="./assets/icons/logo-seedtag.png" alt="#" class="job-icon" title="Logo Seedtag">
+                        <img src="./assets/icons/logo-seedtag.png" alt="Logo Seedtag" class="job-icon" title="Seedtag">
                         <div class="job-info-wrapper">
                             <h3 class="job-title">Digital Designer</h3>
                             <p class="job-company">Seedtag · Rich Media e IA generativa</p>
@@ -289,7 +289,7 @@
                     </article>
 
                     <article class="AboutExp-job">
-                        <img src="./assets/icons/logo-PB.jpg" alt="#" class="job-icon" title="Logo Pablo Bueno">
+                        <img src="./assets/icons/logo-PB.jpg" alt="Logo Pablo Bueno" class="job-icon" title="Pablo Bueno">
                         <div class="job-info-wrapper">
                             <h3 class="job-title">Diseñador gráfico y web</h3>
                             <p class="job-company">Profesional independiente</p>
@@ -298,7 +298,7 @@
                     </article>
 
                     <article class="AboutExp-job">
-                        <img src="./assets/icons/logo-fer.png" alt="#" class="job-icon" title="Logo Real Federación Española de Rugby">
+                        <img src="./assets/icons/logo-fer.png" alt="Logo Federación Española Rugby" class="job-icon" title="Federación Española Rugby">
                         <div class="job-info-wrapper">
                             <h3 class="job-title">Diseñador gráfico y creador de contenido web</h3>
                             <p class="job-company">Real Federación Española de Rugby</p>
@@ -311,7 +311,7 @@
                             <h2 class="AboutEducation-title">Formación</h2>
 
                             <article class="AboutEducation-study">
-                                <img src="./assets/icons/logo-cei.png" alt="#" class="study-icon" title="Logo CEI">
+                                <img src="./assets/icons/logo-cei.png" alt="Logo CEI" class="study-icon" title="CEI">
                                 <div class="study-info-wrapper">
                                     <h3 class="study-title">Máster en Desarrollo Web Fullstack</h3>
                                     <p class="study-company">CEI · Centro de Estudios de Innovación</p>
@@ -320,7 +320,7 @@
                             </article>
 
                             <article class="AboutEducation-study">
-                                <img src="./assets/icons/logo-fp.jpg" alt="#" class="study-icon" title="Logo IES Virgen de la Paloma">
+                                <img src="./assets/icons/logo-fp.jpg" alt="Logo IES Virgen de la Paloma" class="study-icon" title="IES Virgen de la Paloma">
                                 <div class="study-info-wrapper">
                                     <h3 class="study-title">Grado Superior en Diseño Gráfico</h3>
                                     <p class="study-company">IES Virgen de la Paloma</p>
