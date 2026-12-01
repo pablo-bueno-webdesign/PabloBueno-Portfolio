@@ -26,6 +26,7 @@ CORREGIDO. Jerarquia de H2 a H5 corregida previamente en el proyecto de github.
 
 - La cabecera no tiene nav. Puedes añadir navegación con enlaces a las secciones, usando nav > ul > li > a. Las
 habilidades, servicios y experiencias también podrían organizarse como listas ul > li.
+CORREGIDO
 
 - Evita colocar un p dentro de un span, como ocurre en las habilidades: usa directamente el texto en el elemento de la
 lista.
