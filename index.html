@@ -46,18 +46,25 @@
         <a href="#contact" class="Header-button">Contacto|</a>
     </header> -->
 
-    <header class="Header" style="view-transition-name: header">
+    <header class="Header">
         <a href="#Hero" class="Header-link">
             <img src="./assets/logos/logo-pablobueno-h.svg" alt="Logo Pablo Bueno horizontal" class="Header-logo" title="Pablo Bueno">
         </a>
-        <nav class="Header-nav" aria-label="Navegación principal">
+        <nav class="Header-nav" id="HeaderNav" aria-label="Navegación principal">
             <ul class="Header-list">
                 <li><a href="#services" class="Header-link">Trabaja conmigo</a></li>
-                <li><span>·</span></li>
+                <li class="Header-separator"><span>·</span></li>
                 <li><a href="#AboutPage" class="Header-link">Sobre mí</a></li>
+                <!-- Solo visible en el menú móvil -->
+                <li class="Header-item-mobile"><a href="#contact" class="Header-link">Contacto</a></li>
             </ul>
         </nav>
         <a href="#contact" class="Header-button">Contacto|</a>
+        <!-- Botón hamburguesa / Mobile -->
+        <button class="Header-menu" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="HeaderNav">
+            <span class="menu-line"></span>
+            <span class="menu-line"></span>
+        </button>
     </header>
 
     <main>
@@ -114,19 +121,14 @@
 
         <section class="Services" id="services">
 
-            <h2 class="services-title">¿Trabajamos?</h2>
+            <h2 class="services-title">Trabaja conmigo</h2>
             <div class="servicesText-wrapper">
                 <span class="services-text">Diseño para</span>
                 <div class="servicesText-rotator">
+                    <!-- Rotacion de cada texto -->
                     <div class="servicesText-placeholder">
                         <span class="servicesText-line">estudios y agencias creativas</span>
-                    </div>
-                    
-                    <div class="servicesText-placeholder">
                         <span class="servicesText-line">marcas y artístas gráficos</span>
-                    </div>
-                    
-                    <div class="servicesText-placeholder">
                         <span class="servicesText-line">sellos y músicos independientes</span>
                     </div>
                 </div>
@@ -450,8 +452,9 @@
 
     <footer class="Footer">
         <p class="footer-copy">© 2026 Pablo Bueno</p>
-        <p class="footer-local">Madrid · 18:42 hora local</p>
+        <p class="footer-local">Madrid · 18:42</p>
         <a href="#Hero" class="footer-top">Volver arriba ↑</a>
     </footer>    
+    <script src="js/index.js" defer></script>
 </body>
 </html>

@@ -4,6 +4,12 @@
 
 .Header {
     view-transition-name: header;
+
+    /* En móvil se quita: un elemento con view-transition-name impide
+       que el menú desplegable (su hijo) aplique el backdrop-filter. */
+    @media (max-width: 720px) {
+        view-transition-name: none;
+    }
 }
 
 
