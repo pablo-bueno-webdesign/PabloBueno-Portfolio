@@ -138,6 +138,10 @@ body {
     height: 7vh;
     min-height: 50px;
     padding: 0 8px 0 22px;
+    
+    border-radius: var(--border-radius-full);
+    -webkit-backdrop-filter: blur(9px);
+    backdrop-filter: blur(9px);
 
     &::before {
         content: "";
