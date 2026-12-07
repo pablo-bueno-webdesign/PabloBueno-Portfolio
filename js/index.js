@@ -14,6 +14,8 @@ document.querySelectorAll('.InspoPanel-row').forEach((row) => {
 
         // 5. Ocultamos la copia a los lectores de pantalla,
         clone.setAttribute('aria-hidden', 'true');
+        // y la sacamos del orden de tabulación (es un enlace duplicado)
+        clone.setAttribute('tabindex', '-1');
 
         // 6. Añadimos la copia al final de la fila
         row.appendChild(clone);

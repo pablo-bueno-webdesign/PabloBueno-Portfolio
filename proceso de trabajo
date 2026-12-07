@@ -6,7 +6,7 @@ EN PROCESO
 
 - todavía no hay media queries. En móvil la cabecera tiene un ancho mínimo de 720px, varias columnas no se adaptan y
 aparece scroll horizontal. Revisa también que el panel de inspiración no recorte contenido inaccesible.
-EN PROCESO
+HECHO
 
 - El carrusel superpone los tres proyectos y sus flechas no funcionan todavía. También están pendientes los botones de
 contacto, copiar y volver a proyectos; el formulario aún no tiene un destino de envío configurado.
