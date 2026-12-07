@@ -1,0 +1,18 @@
+¡Hola Pablo! Te paso feedback:
+
+- La web tiene una línea visual coherente, pero hay elementos pendientes: las dos imágenes de servicios tienen src="#" y
+no cargan.
+EN PROCESO
+
+- todavía no hay media queries. En móvil la cabecera tiene un ancho mínimo de 720px, varias columnas no se adaptan y
+aparece scroll horizontal. Revisa también que el panel de inspiración no recorte contenido inaccesible.
+EN PROCESO
+
+- El carrusel superpone los tres proyectos y sus flechas no funcionan todavía. También están pendientes los botones de
+contacto, copiar y volver a proyectos; el formulario aún no tiene un destino de envío configurado.
+EN PROCESO - esperando a js
+
+- Hay medidas relativas, pero todavía no alcanzan el 80 % de la rúbrica. Además, la nomenclatura se aproxima a SUITCSS,
+aunque mezcla nombres como ProjectData-title, description-text y main-img. Elige una convención y mantenla: por ejemplo,
+ProjectData-title y ProjectData-description para elementos del mismo componente.
+EN PROCESO
