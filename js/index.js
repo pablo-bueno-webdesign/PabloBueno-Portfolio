@@ -20,19 +20,3 @@ document.querySelectorAll('.Header-nav .Header-link').forEach((link) => {
     });
 });
 
-// Lazy load de vídeos: los <video> no admiten loading="lazy",
-// así que asignamos el src (guardado en data-src) cuando se acercan al viewport.
-const lazyVideos = document.querySelectorAll('video[data-src]');
-
-const videoObserver = new IntersectionObserver((entries, observer) => {
-    entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        const video = entry.target;
-        video.src = video.dataset.src;
-        video.removeAttribute('data-src');
-        video.play().catch(() => {});
-        observer.unobserve(video);
-    });
-}, { rootMargin: '200px 0px' });
-
-lazyVideos.forEach((video) => videoObserver.observe(video));
