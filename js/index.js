@@ -1,29 +1,3 @@
-// MARQUEE DEL PANEL DE INSPIRACIÓN
-
-// Seleccion de las filas
-document.querySelectorAll('.InspoPanel-row').forEach((row) => {
-
-    // 2. Guardamos los proyectos que hay en la fila
-    const projects = Array.from(row.children);
-
-    // 3. Recorremos cada proyecto
-    projects.forEach((project) => {
-
-        // 4. Hacemos una copia del proyecto (con todo su contenido)
-        const clone = project.cloneNode(true);
-
-        // 5. Ocultamos la copia a los lectores de pantalla,
-        clone.setAttribute('aria-hidden', 'true');
-        // y la sacamos del orden de tabulación (es un enlace duplicado)
-        clone.setAttribute('tabindex', '-1');
-
-        // 6. Añadimos la copia al final de la fila
-        row.appendChild(clone);
-    });
-});
-
-
-
 // MENÚ HAMBURGUESA (móvil)
 // Al pulsar el botón añadimos/quitamos la clase .is-open en el header;
 // el CSS se encarga de mostrar el menú y de convertir las 2 líneas en una X.
@@ -45,3 +19,20 @@ document.querySelectorAll('.Header-nav .Header-link').forEach((link) => {
         menuButton.setAttribute('aria-label', 'Abrir menú');
     });
 });
+
+// Lazy load de vídeos: los <video> no admiten loading="lazy",
+// así que asignamos el src (guardado en data-src) cuando se acercan al viewport.
+const lazyVideos = document.querySelectorAll('video[data-src]');
+
+const videoObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const video = entry.target;
+        video.src = video.dataset.src;
+        video.removeAttribute('data-src');
+        video.play().catch(() => {});
+        observer.unobserve(video);
+    });
+}, { rootMargin: '200px 0px' });
+
+lazyVideos.forEach((video) => videoObserver.observe(video));

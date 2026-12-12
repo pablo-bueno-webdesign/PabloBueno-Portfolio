@@ -399,7 +399,7 @@ body {
 /* Inspo panel */
 
 .InspoPanel {
-    overflow: hidden; /* el panel se recorta por la derecha */
+    overflow: hidden;
     padding: var(--padding-page-big);
 
     .InspoPanel-description {
@@ -415,22 +415,20 @@ body {
         margin-top: 9rem;
 
         .InspoPanel-row {
-            --row-gap: 11rem;
-            --marquee-duration: 40s;
-
+            /* background-color: greenyellow; */
             display: flex;
             align-items: center;
+            --row-gap: 12rem;
             gap: var(--row-gap);
             width: max-content; /* el % del translate se calcula sobre el contenido, no sobre el panel */
             animation: inspo-marquee var(--marquee-duration) linear infinite;
+            --marquee-duration: 30s;
         }
         .InspoPanel-row:nth-child(2) {
-            margin-left: 10rem;
-            --marquee-duration: 42s;
+            --marquee-duration: 33s;
         }
         .InspoPanel-row:nth-child(3) {
-            margin-left: 5.5rem;
-            --marquee-duration: 44s;
+            --marquee-duration: 36s;
         }
 
         /* se para al pasar el ratón por encima */
@@ -443,7 +441,8 @@ body {
             display: grid;
             grid-template-columns: 1fr auto;
             gap: 0.5rem 0.5rem;
-
+        
+            
             .project-art {
                 grid-column: 1 / -1;
                 object-fit: cover;
@@ -455,7 +454,6 @@ body {
                 overflow: hidden;
                 text-overflow: ellipsis;
                 white-space: nowrap;
-
                 font-size: var(--font-size-s);
                 font-weight: 500;
             }
@@ -463,7 +461,6 @@ body {
                 grid-column: 2;
                 grid-row: 2;
                 align-self: center;
-
                 font-family: var(--font-mono);
                 font-size: var(--font-size-xxs);
                 text-transform: uppercase;
@@ -471,7 +468,6 @@ body {
             }
             .project-description {
                 grid-column: 1 / -1;
-
                 font-family: var(--font-mono);
                 font-size: var(--font-size-xxs);
                 color: var(--black-secondary);
@@ -1058,7 +1054,7 @@ body {
    así que el salto al reiniciar la animación es invisible. */
 @keyframes inspo-marquee {
     from { transform: translateX(0); }
-    to   { transform: translateX(calc(-50% - var(--row-gap) / 2)); }
+    to   { transform: translateX(calc(-50% - var(--row-gap) / 3)); }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -19,14 +19,14 @@
 
         <div class="Hero-wrapper">
             <h1 class="Hero-name">
-                <img src="./assets/logos/logo-pablobueno.svg" alt="Logo Pablo Bueno" class="Hero-name-logo" title="Pablo Bueno">
+                <img class="Hero-name-logo" src="./assets/logos/logo-pablobueno.svg" alt="Logo Pablo Bueno" title="Pablo Bueno">
             </h1>
             <div class="Hero-anim">
                 <!-- Animación: Loop de imagenes de scale 0 a scale 1 - Idea de hacer algo visualmente más llamativo y técnico (IA?) -->
-                <img src="./assets/images/hero/donde-estas-montana.jpg" alt="Escena montaña" class="hero-anim-img" title="Montaña">
-                <img src="./assets/images/hero/fer-mockup-iphone-flota.jpg" alt="Mockup iPhone flotando" class="hero-anim-img" title="iPhone flotando">
-                <img src="./assets/images/hero/mwm-mockup-revista.jpg" alt="Mockup revista impresa" class="hero-anim-img" title="Revista impresa">
-                <img src="./assets/images/hero/donde-estas-venda.jpg" alt="Escena venda" class="hero-anim-img" title="Venda">
+                <img class="hero-anim-img" src="./assets/images/hero/donde-estas-montana.jpg" alt="Escena montaña" title="Montaña">
+                <img class="hero-anim-img" src="./assets/images/hero/fer-mockup-iphone-flota.jpg" alt="Mockup iPhone flotando" title="iPhone flotando">
+                <img class="hero-anim-img" src="./assets/images/hero/mwm-mockup-revista.jpg" alt="Mockup revista impresa" title="Revista impresa">
+                <img class="hero-anim-img" src="./assets/images/hero/donde-estas-venda.jpg" alt="Escena venda" title="Venda">
             </div>
             <div class="Hero-jobs">
                 <span class="job">Digital Design</span>
@@ -40,7 +40,7 @@
 
 <!--     <header class="Header" style="view-transition-name: header">
         <a href="#Hero">
-            <img src="./assets/logos/logo-pablobueno-h.svg" alt="Logo Pablo Bueno horizontal" class="Header-logo" title="Pablo Bueno">
+            <img class="Header-logo" src="./assets/logos/logo-pablobueno-h.svg" alt="Logo Pablo Bueno horizontal" title="Pablo Bueno">
         </a>
         <span class="Header-jobs">Digital Design · Web Design</span>
         <a href="#contact" class="Header-button">Contacto|</a>
@@ -50,7 +50,7 @@
 
         <!-- LOGO PABLO BUENO -->
         <a href="#Hero" class="Header-link">
-            <img src="./assets/logos/logo-pablobueno-h.svg" alt="Logo Pablo Bueno horizontal" class="Header-logo" title="Pablo Bueno">
+            <img class="Header-logo" src="./assets/logos/logo-pablobueno-h.svg" alt="Logo Pablo Bueno horizontal" title="Pablo Bueno">
         </a>
 
         <!-- MENU NEVEGACIÓN -->
@@ -83,7 +83,7 @@
             <div class="ProjectCarousel" id="ProjectCarousel">
 
                 <section class="Project-slide">
-                    <img src="./assets/images/music-wave-mag/mwm-mockup-landing-page.jpg" style="view-transition-name: mwm" alt="Mockup landing page" class="Project-img" title="Landing page">
+                    <img class="Project-img" src="./assets/images/music-wave-mag/mwm-mockup-landing-page.jpg" alt="Mockup landing page" title="Landing page" style="view-transition-name: mwm">
                     
                     <div class="Project-info">
                         <h2 class="info-title">Music Wave Mag</h2>
@@ -93,7 +93,7 @@
                 </section>
 
                 <section class="Project-slide">
-                    <img src="./assets/images/federacion-esp-rugby/fer-mockup-mupi-kiosko.jpg" style="view-transition-name: fer-img" alt="Mockup mupi kiosko" class="Project-img" title="Mupi kiosko">
+                    <img class="Project-img" src="./assets/images/federacion-esp-rugby/fer-mockup-mupi-kiosko.jpg" alt="Mockup mupi kiosko" title="Mupi kiosko" style="view-transition-name: fer-img">
                     
                     <div class="Project-info">
                         <h2 class="info-title">Real Federación de Rugby</h2>
@@ -103,7 +103,7 @@
                 </section>
 
                 <section class="Project-slide">
-                    <img src="./assets/images/donde-estas/donde-estas-montana.jpg" style="view-transition-name: dnd-img" alt="Escena montaña" class="Project-img" title="Montaña">
+                    <img class="Project-img" src="./assets/images/donde-estas/donde-estas-montana.jpg" alt="Escena montaña" title="Montaña" style="view-transition-name: dnd-img">
                     
                     <a href="./projects/donde-estas.html" class="Project-link">
                         <div class="Project-info">
@@ -145,7 +145,7 @@
             <div class="services-list">
                 
                 <article class="services-info">
-                    <img src="#" alt="" class="services-img">
+                    <img class="services-img" src="#" alt="" loading="lazy">
                     <h3 class="services-info-title">Diseño web</h3>
                     <p class="services-info-description">Webs limpias con efectos visuales que marcan la diferencia.</p>
                     <div class="services-tag-wrapper">
@@ -168,7 +168,7 @@
                 </article>
 
                 <article class="services-info">
-                    <img src="#" alt="" class="services-img">
+                    <img class="services-img" src="#" alt="" loading="lazy">
                     <h3 class="services-info-title">Arte y diseño gráfico digital</h3>
                     <p class="services-info-description">Piezas visuales con carácter para la música y el arte.</p>
                     <div class="services-tag-wrapper">
@@ -207,20 +207,56 @@
                 <!-- PRIMERA FILA -->
 
                 <div class="InspoPanel-row">
-                    <a href="https://www.phantom.land/" class="InspoPanel-project project-lg" target="_blank" rel="noopener noreferrer">
-                        <video src="./assets/images/panel-inspo/videos/phantom-land.webm" class="project-art" title="Phantom Studios" aria-label="Web Phantom Studios" autoplay muted loop playsinline></video>
+                    <a class="InspoPanel-project project-lg" href="https://www.phantom.land/"  target="_blank" rel="noopener noreferrer">
+                        <video class="project-art" data-src="./assets/images/panel-inspo/videos/phantom-land.webm" title="Phantom Studios" preload="none" aria-label="Web Phantom Studios" autoplay muted loop playsinline></video>
                         <h3 class="project-title">Phantom Studios</h3>
                         <p class="project-description">Phantom · Londres y Auckland</p>
                         <p class="project-type">Web</p>
                     </a>
-                    <a href="https://www.instagram.com/amnesiaibiza" class="InspoPanel-project project-md" target="_blank" rel="noopener noreferrer">
-                        <img src="./assets/images/panel-inspo/amnesia-ibiza.jpg" alt="Diseño gráfico Amnesia Ibiza" class="project-art" title="Amnesia Ibiza">
+                    <a class="InspoPanel-project project-md" href="https://www.instagram.com/amnesiaibiza" target="_blank" rel="noopener noreferrer">
+                        <img class="project-art" src="./assets/images/panel-inspo/amnesia-ibiza.jpg" alt="Diseño gráfico Amnesia Ibiza" title="Amnesia Ibiza" loading="lazy">
                         <h3 class="project-title">Amnesia Ibiza</h3>
                         <p class="project-description">@amnesiaibiza</p>
                         <p class="project-type">Música</p>
                     </a>
-                    <a href="https://www.behance.net/gallery/156317025/Musica-Viva-Vic-Festival-2022" class="InspoPanel-project project-lg" target="_blank" rel="noopener noreferrer">
-                        <img src="./assets/images/panel-inspo/viva-vic-festival-22.webp" alt="Dirección arte Música Viva Vic Festival 2022" class="project-art" title="Viva Vic Festival 2022">
+                    <a class="InspoPanel-project project-lg" href="https://www.behance.net/gallery/156317025/Musica-Viva-Vic-Festival-2022" target="_blank" rel="noopener noreferrer">
+                        <img class="project-art" src="./assets/images/panel-inspo/viva-vic-festival-22.webp" alt="Dirección arte Música Viva Vic Festival 2022" title="Viva Vic Festival 2022" loading="lazy">
+                        <h3 class="project-title">Música Viva Vic Festival 2022</h3>
+                        <p class="project-description">Quim Marin</p>
+                        <p class="project-type">Dirección de arte</p>
+                    </a>
+                    <a class="InspoPanel-project project-lg" href="https://www.phantom.land/"  target="_blank" rel="noopener noreferrer">
+                        <video class="project-art" data-src="./assets/images/panel-inspo/videos/phantom-land.webm" title="Phantom Studios" preload="none" aria-label="Web Phantom Studios" autoplay muted loop playsinline></video>
+                        <h3 class="project-title">Phantom Studios</h3>
+                        <p class="project-description">Phantom · Londres y Auckland</p>
+                        <p class="project-type">Web</p>
+                    </a>
+                    <a class="InspoPanel-project project-md" href="https://www.instagram.com/amnesiaibiza" target="_blank" rel="noopener noreferrer">
+                        <img class="project-art" src="./assets/images/panel-inspo/amnesia-ibiza.jpg" alt="Diseño gráfico Amnesia Ibiza" title="Amnesia Ibiza" loading="lazy">
+                        <h3 class="project-title">Amnesia Ibiza</h3>
+                        <p class="project-description">@amnesiaibiza</p>
+                        <p class="project-type">Música</p>
+                    </a>
+                    <a class="InspoPanel-project project-lg" href="https://www.behance.net/gallery/156317025/Musica-Viva-Vic-Festival-2022" target="_blank" rel="noopener noreferrer">
+                        <img class="project-art" src="./assets/images/panel-inspo/viva-vic-festival-22.webp" alt="Dirección arte Música Viva Vic Festival 2022" title="Viva Vic Festival 2022" loading="lazy">
+                        <h3 class="project-title">Música Viva Vic Festival 2022</h3>
+                        <p class="project-description">Quim Marin</p>
+                        <p class="project-type">Dirección de arte</p>
+                    </a>
+                    <a class="InspoPanel-project project-lg" href="https://www.phantom.land/"  target="_blank" rel="noopener noreferrer">
+                        <video class="project-art" data-src="./assets/images/panel-inspo/videos/phantom-land.webm" title="Phantom Studios" preload="none" aria-label="Web Phantom Studios" autoplay muted loop playsinline></video>
+                        <h3 class="project-title">Phantom Studios</h3>
+                        <p class="project-description">Phantom · Londres y Auckland</p>
+                        <p class="project-type">Web</p>
+                    </a>
+                    <a class="InspoPanel-project project-md" href="https://www.instagram.com/amnesiaibiza" target="_blank" rel="noopener noreferrer">
+                        <img class="project-art" src="./assets/images/panel-inspo/amnesia-ibiza.jpg" alt="Diseño gráfico Amnesia Ibiza" title="Amnesia Ibiza" loading="lazy">
+                        <h3 class="project-title">Amnesia Ibiza</h3>
+                        <p class="project-description">@amnesiaibiza</p>
+                        <p class="project-type">Música</p>
+                    </a>
+                    <a class="InspoPanel-project project-lg" href="https://www.behance.net/gallery/156317025/Musica-Viva-Vic-Festival-2022" target="_blank" rel="noopener noreferrer">
+                        <img class="project-art" src="./assets/images/panel-inspo/viva-vic-festival-22.webp" alt="Dirección arte Música Viva Vic Festival 2022" title="Viva Vic Festival 2022" loading="lazy">
                         <h3 class="project-title">Música Viva Vic Festival 2022</h3>
                         <p class="project-description">Quim Marin</p>
                         <p class="project-type">Dirección de arte</p>
@@ -230,20 +266,56 @@
                 <!-- SEGUNDA FILA -->
 
                 <div class="InspoPanel-row">
-                    <a href="https://www.behance.net/gallery/158993567/Tugg" class="InspoPanel-project project-md" target="_blank" rel="noopener noreferrer">
-                        <img src="./assets/images/panel-inspo/tugg.webp" alt="Branding Tugg, Kurppa Hosk" class="project-art" title="Tugg">
+                    <a class="InspoPanel-project project-md" href="https://www.behance.net/gallery/158993567/Tugg" target="_blank" rel="noopener noreferrer">
+                        <img class="project-art" src="./assets/images/panel-inspo/tugg.webp" alt="Branding Tugg, Kurppa Hosk" title="Tugg" loading="lazy">
                         <h3 class="project-title">Tugg</h3>
                         <p class="project-description">Kurppa Hosk</p>
                         <p class="project-type">Branding</p>
                     </a>
-                    <a href="https://www.nationalgeographic.com/into-the-amazon/" class="InspoPanel-project project-lg" target="_blank" rel="noopener noreferrer">
-                        <video src="./assets/images/panel-inspo/videos/national-geographic.webm" class="project-art" title="Into the Amazon" aria-label="Web Into the Amazon, National Geographic" autoplay muted loop playsinline></video>
+                    <a class="InspoPanel-project project-lg" href="https://www.nationalgeographic.com/into-the-amazon/" target="_blank" rel="noopener noreferrer">
+                        <video class="project-art" data-src="./assets/images/panel-inspo/videos/national-geographic.webm" title="Into the Amazon" preload="none" aria-label="Web Into the Amazon, National Geographic" autoplay muted loop playsinline></video>
                         <h3 class="project-title">Into the Amazon</h3>
                         <p class="project-description">National Geographic · Gladeye</p>
                         <p class="project-type">Web</p>
                     </a>
-                    <a href="https://www.instagram.com/pppanik" class="InspoPanel-project project-sm" target="_blank" rel="noopener noreferrer">
-                        <img src="./assets/images/panel-inspo/pppanik.jpg" alt="Arte digital pali" class="project-art" title="pali">
+                    <a class="InspoPanel-project project-sm" href="https://www.instagram.com/pppanik" target="_blank" rel="noopener noreferrer">
+                        <img class="project-art" src="./assets/images/panel-inspo/pppanik.jpg" alt="Arte digital pali" title="pali" loading="lazy">
+                        <h3 class="project-title">pali</h3>
+                        <p class="project-description">@pppanik</p>
+                        <p class="project-type">Arte digital</p>
+                    </a>
+                    <a class="InspoPanel-project project-md" href="https://www.behance.net/gallery/158993567/Tugg" target="_blank" rel="noopener noreferrer">
+                        <img class="project-art" src="./assets/images/panel-inspo/tugg.webp" alt="Branding Tugg, Kurppa Hosk" title="Tugg" loading="lazy">
+                        <h3 class="project-title">Tugg</h3>
+                        <p class="project-description">Kurppa Hosk</p>
+                        <p class="project-type">Branding</p>
+                    </a>
+                    <a class="InspoPanel-project project-lg" href="https://www.nationalgeographic.com/into-the-amazon/" target="_blank" rel="noopener noreferrer">
+                        <video class="project-art" data-src="./assets/images/panel-inspo/videos/national-geographic.webm" title="Into the Amazon" preload="none" aria-label="Web Into the Amazon, National Geographic" autoplay muted loop playsinline></video>
+                        <h3 class="project-title">Into the Amazon</h3>
+                        <p class="project-description">National Geographic · Gladeye</p>
+                        <p class="project-type">Web</p>
+                    </a>
+                    <a class="InspoPanel-project project-sm" href="https://www.instagram.com/pppanik" target="_blank" rel="noopener noreferrer">
+                        <img class="project-art" src="./assets/images/panel-inspo/pppanik.jpg" alt="Arte digital pali" title="pali" loading="lazy">
+                        <h3 class="project-title">pali</h3>
+                        <p class="project-description">@pppanik</p>
+                        <p class="project-type">Arte digital</p>
+                    </a>
+                    <a class="InspoPanel-project project-md" href="https://www.behance.net/gallery/158993567/Tugg" target="_blank" rel="noopener noreferrer">
+                        <img class="project-art" src="./assets/images/panel-inspo/tugg.webp" alt="Branding Tugg, Kurppa Hosk" title="Tugg" loading="lazy">
+                        <h3 class="project-title">Tugg</h3>
+                        <p class="project-description">Kurppa Hosk</p>
+                        <p class="project-type">Branding</p>
+                    </a>
+                    <a class="InspoPanel-project project-lg" href="https://www.nationalgeographic.com/into-the-amazon/" target="_blank" rel="noopener noreferrer">
+                        <video class="project-art" data-src="./assets/images/panel-inspo/videos/national-geographic.webm" title="Into the Amazon" preload="none" aria-label="Web Into the Amazon, National Geographic" autoplay muted loop playsinline></video>
+                        <h3 class="project-title">Into the Amazon</h3>
+                        <p class="project-description">National Geographic · Gladeye</p>
+                        <p class="project-type">Web</p>
+                    </a>
+                    <a class="InspoPanel-project project-sm" href="https://www.instagram.com/pppanik" target="_blank" rel="noopener noreferrer">
+                        <img class="project-art" src="./assets/images/panel-inspo/pppanik.jpg" alt="Arte digital pali" title="pali" loading="lazy">
                         <h3 class="project-title">pali</h3>
                         <p class="project-description">@pppanik</p>
                         <p class="project-type">Arte digital</p>
@@ -253,20 +325,56 @@
                 <!-- TERCERA FILA -->
 
                 <div class="InspoPanel-row">
-                    <a href="https://www.instagram.com/antoncreations" class="InspoPanel-project project-sm" target="_blank" rel="noopener noreferrer">
-                        <img src="./assets/images/panel-inspo/anton-creations.jpg" alt="Arte digital Anton Burmistrov" class="project-art" title="Anton Burmistrov">
+                    <a class="InspoPanel-project project-sm" href="https://www.instagram.com/antoncreations" target="_blank" rel="noopener noreferrer">
+                        <img class="project-art" src="./assets/images/panel-inspo/anton-creations.jpg" alt="Arte digital Anton Burmistrov" title="Anton Burmistrov" loading="lazy">
                         <h3 class="project-title">Anton Burmistrov</h3>
                         <p class="project-description">@antoncreations</p>
                         <p class="project-type">Arte digital</p>
                     </a>
-                    <a href="https://unifiersofjapan.framer.website/" class="InspoPanel-project project-lg" target="_blank" rel="noopener noreferrer">
-                        <video src="./assets/images/panel-inspo/videos/unifiers-of-japan.webm" class="project-art" title="Unifiers of Japan" aria-label="Web Unifiers of Japan" autoplay muted loop playsinline></video>
+                    <a class="InspoPanel-project project-lg" href="https://unifiersofjapan.framer.website/" target="_blank" rel="noopener noreferrer">
+                        <video class="project-art" data-src="./assets/images/panel-inspo/videos/unifiers-of-japan.webm" title="Unifiers of Japan" preload="none" aria-label="Web Unifiers of Japan" autoplay muted loop playsinline></video>
                         <h3 class="project-title">Unifiers of Japan</h3>
                         <p class="project-description">unifiersofjapan.framer.website</p>
                         <p class="project-type">Web</p>
                     </a>
-                    <a href="https://www.behance.net/gallery/88697791/Superlative" class="InspoPanel-project project-md" target="_blank" rel="noopener noreferrer">
-                        <img src="./assets/images/panel-inspo/superlative.webp" alt="Branding Superlative, Kurppa Hosk" class="project-art" title="Superlative">
+                    <a class="InspoPanel-project project-md" href="https://www.behance.net/gallery/88697791/Superlative" target="_blank" rel="noopener noreferrer">
+                        <img class="project-art" src="./assets/images/panel-inspo/superlative.webp" alt="Branding Superlative, Kurppa Hosk" title="Superlative" loading="lazy">
+                        <h3 class="project-title">Superlative</h3>
+                        <p class="project-description">Kurppa Hosk</p>
+                        <p class="project-type">Branding</p>
+                    </a>
+                    <a class="InspoPanel-project project-sm" href="https://www.instagram.com/antoncreations" target="_blank" rel="noopener noreferrer">
+                        <img class="project-art" src="./assets/images/panel-inspo/anton-creations.jpg" alt="Arte digital Anton Burmistrov" title="Anton Burmistrov" loading="lazy">
+                        <h3 class="project-title">Anton Burmistrov</h3>
+                        <p class="project-description">@antoncreations</p>
+                        <p class="project-type">Arte digital</p>
+                    </a>
+                    <a class="InspoPanel-project project-lg" href="https://unifiersofjapan.framer.website/" target="_blank" rel="noopener noreferrer">
+                        <video class="project-art" data-src="./assets/images/panel-inspo/videos/unifiers-of-japan.webm" title="Unifiers of Japan" preload="none" aria-label="Web Unifiers of Japan" autoplay muted loop playsinline></video>
+                        <h3 class="project-title">Unifiers of Japan</h3>
+                        <p class="project-description">unifiersofjapan.framer.website</p>
+                        <p class="project-type">Web</p>
+                    </a>
+                    <a class="InspoPanel-project project-md" href="https://www.behance.net/gallery/88697791/Superlative" target="_blank" rel="noopener noreferrer">
+                        <img class="project-art" src="./assets/images/panel-inspo/superlative.webp" alt="Branding Superlative, Kurppa Hosk" title="Superlative" loading="lazy">
+                        <h3 class="project-title">Superlative</h3>
+                        <p class="project-description">Kurppa Hosk</p>
+                        <p class="project-type">Branding</p>
+                    </a>
+                    <a class="InspoPanel-project project-sm" href="https://www.instagram.com/antoncreations" target="_blank" rel="noopener noreferrer">
+                        <img class="project-art" src="./assets/images/panel-inspo/anton-creations.jpg" alt="Arte digital Anton Burmistrov" title="Anton Burmistrov" loading="lazy">
+                        <h3 class="project-title">Anton Burmistrov</h3>
+                        <p class="project-description">@antoncreations</p>
+                        <p class="project-type">Arte digital</p>
+                    </a>
+                    <a class="InspoPanel-project project-lg" href="https://unifiersofjapan.framer.website/" target="_blank" rel="noopener noreferrer">
+                        <video class="project-art" data-src="./assets/images/panel-inspo/videos/unifiers-of-japan.webm" title="Unifiers of Japan" preload="none" aria-label="Web Unifiers of Japan" autoplay muted loop playsinline></video>
+                        <h3 class="project-title">Unifiers of Japan</h3>
+                        <p class="project-description">unifiersofjapan.framer.website</p>
+                        <p class="project-type">Web</p>
+                    </a>
+                    <a class="InspoPanel-project project-md" href="https://www.behance.net/gallery/88697791/Superlative" target="_blank" rel="noopener noreferrer">
+                        <img class="project-art" src="./assets/images/panel-inspo/superlative.webp" alt="Branding Superlative, Kurppa Hosk" title="Superlative" loading="lazy">
                         <h3 class="project-title">Superlative</h3>
                         <p class="project-description">Kurppa Hosk</p>
                         <p class="project-type">Branding</p>
@@ -284,7 +392,7 @@
         <div class="AboutPage" id="AboutPage">
 
             <div class="About-profile">
-                <img src="./assets/images/pablo-bueno-perfil.webp" alt="Foto perfil Pablo Bueno" class="About-photo" title="Pablo Bueno">
+                <img class="About-photo" src="./assets/images/pablo-bueno-perfil.webp" alt="Foto perfil Pablo Bueno" title="Pablo Bueno" loading="lazy">
                 <div class="About-badge">
                     <div class="badge-dot"></div>
                     <p class="badge-text">Disponible para proyectos</p>
@@ -303,7 +411,7 @@
                     <h2 class="AboutExp-title">Experiencia</h2>
 
                     <article class="AboutExp-job">
-                        <img src="./assets/icons/logo-seedtag.png" alt="Logo Seedtag" class="job-icon" title="Seedtag">
+                        <img class="job-icon" src="./assets/icons/logo-seedtag.png" alt="Logo Seedtag" title="Seedtag" loading="lazy">
                         <div class="job-info-wrapper">
                             <h3 class="job-title">Digital Designer</h3>
                             <p class="job-company">Seedtag · Rich Media e IA generativa</p>
@@ -312,7 +420,7 @@
                     </article>
 
                     <article class="AboutExp-job">
-                        <img src="./assets/icons/logo-PB.jpg" alt="Logo Pablo Bueno" class="job-icon" title="Pablo Bueno">
+                        <img class="job-icon" src="./assets/icons/logo-PB.jpg" alt="Logo Pablo Bueno" title="Pablo Bueno" loading="lazy">
                         <div class="job-info-wrapper">
                             <h3 class="job-title">Diseñador gráfico y web</h3>
                             <p class="job-company">Profesional independiente</p>
@@ -321,7 +429,7 @@
                     </article>
 
                     <article class="AboutExp-job">
-                        <img src="./assets/icons/logo-fer.png" alt="Logo Federación Española Rugby" class="job-icon" title="Federación Española Rugby">
+                        <img class="job-icon" src="./assets/icons/logo-fer.png" alt="Logo Federación Española Rugby" title="Federación Española Rugby" loading="lazy">
                         <div class="job-info-wrapper">
                             <h3 class="job-title">Diseñador gráfico y creador de contenido web</h3>
                             <p class="job-company">Real Federación Española de Rugby</p>
@@ -334,7 +442,7 @@
                             <h2 class="AboutEducation-title">Formación</h2>
 
                             <article class="AboutEducation-study">
-                                <img src="./assets/icons/logo-cei.png" alt="Logo CEI" class="study-icon" title="CEI">
+                                <img class="study-icon" src="./assets/icons/logo-cei.png" alt="Logo CEI" title="CEI" loading="lazy">
                                 <div class="study-info-wrapper">
                                     <h3 class="study-title">Máster en Desarrollo Web Fullstack</h3>
                                     <p class="study-company">CEI · Centro de Estudios de Innovación</p>
@@ -343,7 +451,7 @@
                             </article>
 
                             <article class="AboutEducation-study">
-                                <img src="./assets/icons/logo-fp.jpg" alt="Logo IES Virgen de la Paloma" class="study-icon" title="IES Virgen de la Paloma">
+                                <img class="study-icon" src="./assets/icons/logo-fp.jpg" alt="Logo IES Virgen de la Paloma" title="IES Virgen de la Paloma" loading="lazy">
                                 <div class="study-info-wrapper">
                                     <h3 class="study-title">Grado Superior en Diseño Gráfico</h3>
                                     <p class="study-company">IES Virgen de la Paloma</p>
