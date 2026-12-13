@@ -28,9 +28,9 @@
                 <img class="hero-anim-img" src="./assets/images/hero/mwm-mockup-revista.jpg" alt="Mockup revista impresa" title="Revista impresa">
                 <img class="hero-anim-img" src="./assets/images/hero/donde-estas-venda.jpg" alt="Escena venda" title="Venda">
             </div>
-            <div class="Hero-jobs">
-                <span class="job">Digital Design</span>
-                <span class="job">Web Design</span>
+            <div class="Hero-job-wrapper">
+                <span class="Hero-job">Digital Design</span>
+                <span class="Hero-job">Web Design</span>
             </div>
         </div>
         
@@ -49,18 +49,18 @@
     <header class="Header">
 
         <!-- LOGO PABLO BUENO -->
-        <a href="#Hero" class="Header-link">
-            <img class="Header-logo" src="./assets/logos/logo-pablobueno-h.svg" alt="Logo Pablo Bueno horizontal" title="Pablo Bueno">
+        <a class="Header-link" href="#Hero">
+            <img class="Header-logo" src="./assets/logos/logo-pablobueno-h.svg" alt="Logo Pablo Bueno horizontal" title="Pablo Bueno" loading="lazy">
         </a>
 
         <!-- MENU NEVEGACIÓN -->
         <nav class="Header-nav" id="HeaderNav" aria-label="Navegación principal">
             <ul class="Header-list">
-                <li><a href="#services" class="Header-link">Trabaja conmigo</a></li>
+                <li><a class="Header-link" href="#services">Trabaja conmigo</a></li>
                 <li class="Header-separator"><span>·</span></li>
-                <li><a href="#AboutPage" class="Header-link">Sobre mí</a></li>
+                <li><a class="Header-link" href="#AboutPage">Sobre mí</a></li>
                 <!-- Solo visible en el menú móvil -->
-                <li class="Header-item-mobile"><a href="#contact" class="Header-link">Contacto</a></li>
+                <li class="Header-link Header-item-mobile"><a href="#contact">Contacto</a></li>
             </ul>
         </nav>
 
@@ -79,7 +79,7 @@
 
         <!-- PROJECT CAROUSEL -->
         
-        <div class="CarouselPin">
+        <div class="CarouselPin"> <!-- Este pin sirve para que al hacer scroll se quede fija la sección -->
             <div class="ProjectCarousel" id="ProjectCarousel">
 
                 <section class="Project-slide">
@@ -114,10 +114,10 @@
 
                 </section>
 
-                <div class="Buttons">
-                    <button class="button-style button button-left">←</button>
+                <div class="Carousel-buttons">
+                    <button class="button-style Carousel-button button-left">←</button>
                     <p class="button-style button-page">01 / 03</p>
-                    <button class="button-style button button-right">→</button>
+                    <button class="button-style Carousel-button button-right">→</button>
                 </div>
 
             </div>
@@ -207,8 +207,8 @@
                 <!-- PRIMERA FILA -->
 
                 <div class="InspoPanel-row">
-                    <a class="InspoPanel-project project-lg" href="https://www.phantom.land/"  target="_blank" rel="noopener noreferrer">
-                        <video class="project-art" data-src="./assets/images/inspo-panel/videos/phantom-land.webm" title="Phantom Studios" preload="none" aria-label="Web Phantom Studios" autoplay muted loop playsinline></video>
+                    <a class="InspoPanel-project project-lg" href="https://www.phantom.land/" target="_blank" rel="noopener noreferrer">
+                        <video class="project-art" src="./assets/images/inspo-panel/videos/phantom-land.webm" title="Phantom Studios" aria-label="Web Phantom Studios" autoplay muted loop playsinline></video>
                         <h3 class="project-title">Phantom Studios</h3>
                         <p class="project-description">Phantom · Londres y Auckland</p>
                         <p class="project-type">Web</p>
@@ -226,7 +226,7 @@
                         <p class="project-type">Dirección de arte</p>
                     </a>
                     <a class="InspoPanel-project project-lg" href="https://www.phantom.land/"  target="_blank" rel="noopener noreferrer">
-                        <video class="project-art" data-src="./assets/images/inspo-panel/videos/phantom-land.webm" title="Phantom Studios" preload="none" aria-label="Web Phantom Studios" autoplay muted loop playsinline></video>
+                        <video class="project-art" src="./assets/images/inspo-panel/videos/phantom-land.webm" title="Phantom Studios" preload="none" aria-label="Web Phantom Studios" autoplay muted loop playsinline></video>
                         <h3 class="project-title">Phantom Studios</h3>
                         <p class="project-description">Phantom · Londres y Auckland</p>
                         <p class="project-type">Web</p>
@@ -244,7 +244,7 @@
                         <p class="project-type">Dirección de arte</p>
                     </a>
                     <a class="InspoPanel-project project-lg" href="https://www.phantom.land/"  target="_blank" rel="noopener noreferrer">
-                        <video class="project-art" data-src="./assets/images/inspo-panel/videos/phantom-land.webm" title="Phantom Studios" preload="none" aria-label="Web Phantom Studios" autoplay muted loop playsinline></video>
+                        <video class="project-art" src="./assets/images/inspo-panel/videos/phantom-land.webm" title="Phantom Studios" preload="none" aria-label="Web Phantom Studios" autoplay muted loop playsinline></video>
                         <h3 class="project-title">Phantom Studios</h3>
                         <p class="project-description">Phantom · Londres y Auckland</p>
                         <p class="project-type">Web</p>
@@ -273,7 +273,7 @@
                         <p class="project-type">Branding</p>
                     </a>
                     <a class="InspoPanel-project project-lg" href="https://www.nationalgeographic.com/into-the-amazon/" target="_blank" rel="noopener noreferrer">
-                        <video class="project-art" data-src="./assets/images/inspo-panel/videos/national-geographic.webm" title="Into the Amazon" preload="none" aria-label="Web Into the Amazon, National Geographic" autoplay muted loop playsinline></video>
+                        <video class="project-art" src="./assets/images/inspo-panel/videos/national-geographic.webm" title="Into the Amazon" preload="none" aria-label="Web Into the Amazon, National Geographic" autoplay muted loop playsinline></video>
                         <h3 class="project-title">Into the Amazon</h3>
                         <p class="project-description">National Geographic · Gladeye</p>
                         <p class="project-type">Web</p>
@@ -291,7 +291,7 @@
                         <p class="project-type">Branding</p>
                     </a>
                     <a class="InspoPanel-project project-lg" href="https://www.nationalgeographic.com/into-the-amazon/" target="_blank" rel="noopener noreferrer">
-                        <video class="project-art" data-src="./assets/images/inspo-panel/videos/national-geographic.webm" title="Into the Amazon" preload="none" aria-label="Web Into the Amazon, National Geographic" autoplay muted loop playsinline></video>
+                        <video class="project-art" src="./assets/images/inspo-panel/videos/national-geographic.webm" title="Into the Amazon" preload="none" aria-label="Web Into the Amazon, National Geographic" autoplay muted loop playsinline></video>
                         <h3 class="project-title">Into the Amazon</h3>
                         <p class="project-description">National Geographic · Gladeye</p>
                         <p class="project-type">Web</p>
@@ -309,7 +309,7 @@
                         <p class="project-type">Branding</p>
                     </a>
                     <a class="InspoPanel-project project-lg" href="https://www.nationalgeographic.com/into-the-amazon/" target="_blank" rel="noopener noreferrer">
-                        <video class="project-art" data-src="./assets/images/inspo-panel/videos/national-geographic.webm" title="Into the Amazon" preload="none" aria-label="Web Into the Amazon, National Geographic" autoplay muted loop playsinline></video>
+                        <video class="project-art" src="./assets/images/inspo-panel/videos/national-geographic.webm" title="Into the Amazon" preload="none" aria-label="Web Into the Amazon, National Geographic" autoplay muted loop playsinline></video>
                         <h3 class="project-title">Into the Amazon</h3>
                         <p class="project-description">National Geographic · Gladeye</p>
                         <p class="project-type">Web</p>
@@ -332,7 +332,7 @@
                         <p class="project-type">Arte digital</p>
                     </a>
                     <a class="InspoPanel-project project-lg" href="https://unifiersofjapan.framer.website/" target="_blank" rel="noopener noreferrer">
-                        <video class="project-art" data-src="./assets/images/inspo-panel/videos/unifiers-of-japan.webm" title="Unifiers of Japan" preload="none" aria-label="Web Unifiers of Japan" autoplay muted loop playsinline></video>
+                        <video class="project-art" src="./assets/images/inspo-panel/videos/unifiers-of-japan.webm" title="Unifiers of Japan" preload="none" aria-label="Web Unifiers of Japan" autoplay muted loop playsinline></video>
                         <h3 class="project-title">Unifiers of Japan</h3>
                         <p class="project-description">unifiersofjapan.framer.website</p>
                         <p class="project-type">Web</p>
@@ -350,7 +350,7 @@
                         <p class="project-type">Arte digital</p>
                     </a>
                     <a class="InspoPanel-project project-lg" href="https://unifiersofjapan.framer.website/" target="_blank" rel="noopener noreferrer">
-                        <video class="project-art" data-src="./assets/images/inspo-panel/videos/unifiers-of-japan.webm" title="Unifiers of Japan" preload="none" aria-label="Web Unifiers of Japan" autoplay muted loop playsinline></video>
+                        <video class="project-art" src="./assets/images/inspo-panel/videos/unifiers-of-japan.webm" title="Unifiers of Japan" preload="none" aria-label="Web Unifiers of Japan" autoplay muted loop playsinline></video>
                         <h3 class="project-title">Unifiers of Japan</h3>
                         <p class="project-description">unifiersofjapan.framer.website</p>
                         <p class="project-type">Web</p>
@@ -368,7 +368,7 @@
                         <p class="project-type">Arte digital</p>
                     </a>
                     <a class="InspoPanel-project project-lg" href="https://unifiersofjapan.framer.website/" target="_blank" rel="noopener noreferrer">
-                        <video class="project-art" data-src="./assets/images/inspo-panel/videos/unifiers-of-japan.webm" title="Unifiers of Japan" preload="none" aria-label="Web Unifiers of Japan" autoplay muted loop playsinline></video>
+                        <video class="project-art" src="./assets/images/inspo-panel/videos/unifiers-of-japan.webm" title="Unifiers of Japan" preload="none" aria-label="Web Unifiers of Japan" autoplay muted loop playsinline></video>
                         <h3 class="project-title">Unifiers of Japan</h3>
                         <p class="project-description">unifiersofjapan.framer.website</p>
                         <p class="project-type">Web</p>
