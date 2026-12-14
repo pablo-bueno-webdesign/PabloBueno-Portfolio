@@ -1,7 +1,4 @@
 // MENÚ HAMBURGUESA (móvil)
-// Al pulsar el botón añadimos/quitamos la clase .isActive en el header;
-// el CSS se encarga de mostrar el menú y de convertir las 2 líneas en una X.
-// Se carga en index.html y en las páginas de proyecto.
 
 const header = document.querySelector('.Header');
 const menuButton = document.querySelector('.Header-menu');
