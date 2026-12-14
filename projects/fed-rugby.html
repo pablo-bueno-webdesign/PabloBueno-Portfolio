@@ -14,13 +14,33 @@
 </head>
 <body>
 
-    <header class="Header" style="view-transition-name: header">
-        <a href="../index.html#Hero">
-            <img src="../assets/logos/logo-pablobueno-h.svg" alt="Logo Pablo Bueno horizontal" class="Header-logo" title="Pablo Bueno">
+    <header class="Header">
+
+        <!-- LOGO PABLO BUENO -->
+        <a class="Header-link" href="../index.html#Hero">
+            <img class="Header-logo" src="../assets/logos/logo-pablobueno-h.svg" alt="Logo Pablo Bueno horizontal" title="Pablo Bueno" loading="lazy">
         </a>
-        <p class="Header-jobs">Digital Design · Web Design</p>
-            <!-- Animación de escritura/corrección del texto -->
-        <button class="Header-button">Contacto|</button>
+
+        <!-- MENU NEVEGACIÓN -->
+        <nav class="Header-nav" id="HeaderNav" aria-label="Navegación principal">
+            <ul class="Header-list">
+                <li><a class="Header-link" href="../index.html#services">Trabaja conmigo</a></li>
+                <li class="Header-separator"><span>·</span></li>
+                <li><a class="Header-link" href="../index.html#AboutPage">Sobre mí</a></li>
+                <!-- Solo visible en el menú móvil -->
+                <li class="Header-link Header-item-mobile"><a href="../index.html#contact">Contacto</a></li>
+            </ul>
+        </nav>
+
+        <!-- BOTON CONTACTO / Desktop -->
+        <a href="#contact" class="Header-button">Contacto|</a>
+
+        <!-- Botón hamburguesa / Mobile -->
+        <button class="Header-menu" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="HeaderNav">
+            <span class="menu-line"></span>
+            <span class="menu-line"></span>
+        </button>
+
     </header>
     
     <main>
@@ -81,6 +101,8 @@
         <!-- / PROJECT DETAILS - FER -->
 
     </main>
+
+    <script src="../js/header.js" defer></script>
 </body>
 </html>
 
