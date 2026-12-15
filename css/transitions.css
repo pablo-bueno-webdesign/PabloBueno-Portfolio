@@ -22,7 +22,7 @@
     animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
 }
 
-/* ::view-transition-old(mwm-img),
+::view-transition-old(mwm-img),
 ::view-transition-new(mwm-img),
 ::view-transition-old(fer-img),
 ::view-transition-new(fer-img),
@@ -30,7 +30,7 @@
 ::view-transition-new(dnd-img) {
     height: 100%;
     object-fit: cover;
-} */
+}
 
 /* PA QUE NO SE DUPLIQUEN LAS IMG EN LA TRANSICION */
 
@@ -57,9 +57,9 @@
 /* ELIMINA LA ANIMACION :( - ACCESIBILIDAD...  */
 
 @media (prefers-reduced-motion: reduce) {
-    ::view-transition-group(*),
-    ::view-transition-old(*),
-    ::view-transition-new(*) {
-        animation: none !important;
+    :root::view-transition-group(*),
+    :root::view-transition-old(*),
+    :root::view-transition-new(*) {
+        animation: none;
     }
 }

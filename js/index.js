@@ -1,3 +1,39 @@
+// MENÚ HAMBURGUESA (móvil)
+
+const header = document.querySelector(`.Header`)
+const menuButton = header.querySelector(`.Header-menu`)
+const menuLink = header.querySelectorAll(`.Header-nav .Header-link`)
+
+const menuClose = () => {
+    header.classList.remove(`isActive`)
+    menuButton.setAttribute(`aria-expanded`, `false`)
+    menuButton.setAttribute(`aria-label`, `Abrir menú`)
+}
+
+menuButton.addEventListener(`click`, (e) => {
+
+    const isOpen = header.classList.toggle(`isActive`)
+
+    menuButton.setAttribute(`aria-expanded`, isOpen)
+
+    if( isOpen ){
+        menuButton.setAttribute(`aria-label`, `Cerrar menú`)
+    } else {
+        menuButton.setAttribute(`aria-label`, `Abrir menú`)
+    }
+
+})
+
+/* Al elegir un enlace, se cierra el menú */
+menuLink.forEach((v , i) => {
+    menuLink[i].addEventListener(`click`, (e) => {
+
+        menuClose()
+
+    })
+})
+
+
 // CARRUSEL
 
 let slideActive = 0
