@@ -323,7 +323,7 @@ body {
                 transition: all 0.05s ease-in-out;
             }
         }
-        .button-page {
+        .button-page-wrapper {
             font-size: var(--font-size-xxs);
             padding: 0.6rem 1.2rem;
 
