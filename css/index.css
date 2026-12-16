@@ -688,6 +688,20 @@ body {
 
                 font-family: var(--font-mono);
                 font-size: var(--font-size-xxs);
+
+                opacity: 1;
+                transform: scale(1);
+                transition: all 0.1s ease;
+
+                &:hover {
+                    opacity: 0.5;
+                    transform: scale(0.95);
+                }
+                &:active {
+                    opacity: 1;
+                    transform: scale(1);
+                    transition: all 0.05s ease;
+                }
             }
         }
 

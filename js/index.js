@@ -80,3 +80,15 @@ buttonLeft.addEventListener(`click`, (e) => {
     slideVisible()
 
 })
+
+
+// COPIAR EMAIL
+
+const botonCopiar = document.querySelector(`.email-button`)
+
+const email = `pbjpablo.1998@gmail.com`
+
+botonCopiar.addEventListener(`click`, (e) => {
+    navigator.clipboard.writeText(email)
+    botonCopiar.innerHTML = `Copiado!`
+})
