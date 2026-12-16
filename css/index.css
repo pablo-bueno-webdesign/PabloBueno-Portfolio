@@ -194,10 +194,10 @@ body {
 
 /* GENERAL STYLES */
 
-.services-title,
+.Services-title,
 .InspoPanel-title,
 .AboutHeader-subtitle,
-.contact-title {
+.Contact-title {
     font-size: var(--font-size-heading-sect);
     font-weight: 600;
     letter-spacing: -0.03em;
@@ -206,21 +206,21 @@ body {
     margin-bottom: 1rem;
 }
 
-.services-text, .InspoPanel-description, .contact-description {
+.ServicesRotator-text, .InspoPanel-description, .Contact-description {
     font-size: var(--font-size-title);
 }
-.servicesText-line  {
+.ServicesRotator-line  {
     font-size: var(--font-size-m);
 }
 
-.services-tag-wrapper,
-.Skills-wrapper {
+.Services-tagWrapper,
+.AboutSkills-list {
     display: flex;
     flex-wrap: wrap;
     gap: 0.5rem;
 }
-.services-tag,
-.Skill {
+.Services-tag,
+.AboutSkills-item {
     padding: 0.3rem 0.7rem;
     border: solid 1px var(--black-primary);
     border-radius: var(--border-radius-full);
@@ -231,7 +231,7 @@ body {
 
 /* Carousel */
 
-.CarouselPin {
+.ProjectCarouselPin {
     height: 150dvh;
     scroll-snap-align: start;
     scroll-snap-stop: always;   
@@ -247,17 +247,17 @@ body {
     scroll-snap-type: y mandatory;
     overflow: hidden;
 
-    .Project-slide {
+    .ProjectCarousel-slide {
         position: absolute;
         inset: 0;
         width: 100%;
         height: 100vh;
 
-        .Project-img {
+        .ProjectCarousel-img {
             max-height: 100vh;
             object-fit: cover;
         }
-        .Project-info {
+        .ProjectCarousel-info {
             position: absolute;
             top: 20%;
             left: 5%;
@@ -275,11 +275,11 @@ body {
 
             padding: 1.2rem 2rem;
 
-            .info-title {
+            .ProjectCarousel-infoTitle {
                 font-weight: 500;
                 font-size: var(--font-size-title);
             }
-            .info-description {
+            .ProjectCarousel-infoDescription {
                 font-family: var(--font-mono);
                 font-size: var(--font-size-s);
                 color: var(--black-secondary);
@@ -287,7 +287,7 @@ body {
         }
     }
 
-    .Carousel-buttons {
+    .ProjectCarousel-buttons {
         position: absolute;
         bottom: 5%;
         left: 5%;
@@ -306,7 +306,7 @@ body {
             box-shadow: 0 0 20px rgba(0, 0, 0, 0.15);
             border-radius: var(--border-radius-full);
         }
-        .Carousel-button {
+        .ProjectCarousel-button {
             min-width: 3.13rem;
             min-height: 3.13rem;
             transform: scale(1);
@@ -331,14 +331,14 @@ body {
 
 /* CAROUSEL ANIMATIONS */
 
-.Project-slide {
+.ProjectCarousel-slide {
     opacity: 0;
     filter: blur(20px);
     transform: scale(1.1);
     pointer-events: none;
 }
 
-.Project-slide.isActive {
+.ProjectCarousel-slide.isActive {
     opacity: 1;
     filter: blur(0px);
     transform: scale(1);
@@ -355,17 +355,17 @@ body {
 
     padding: var(--padding-page-big);
 
-    .servicesText-wrapper {
+    .ServicesRotator {
         display: flex;
         align-items: center;
         gap: 1rem;
 
         font-size: var(--font-size-heading);
         color: var(--black-textBlock);
-        .servicesText-rotator {
+        .ServicesRotator-viewport {
             width: 34%;
             min-height: 2.8rem;
-            .servicesText-placeholder {
+            .ServicesRotator-track {
                 position: relative;
                 min-height: 2.8rem;
 
@@ -376,7 +376,7 @@ body {
                 font-size: var(--font-size-title);
                 letter-spacing: 0;
                 color: var(--white-primary);
-                .servicesText-line {
+                .ServicesRotator-line {
                     position: absolute;
                     border-radius: var(--border-radius-s);
                     padding: 0.7rem 1rem;
@@ -391,28 +391,28 @@ body {
         }
     }
 
-    .services-list {
+    .Services-list {
         display: grid;
         grid-template-columns: repeat(2, 1fr);
         gap: 2rem;
         margin-top: 4.5rem;
 
-        .services-info {
+        .Services-info {
             display: flex;
             flex-direction: column;
             gap: 0.5rem;
-            .services-img {
+            .Services-img {
                 background-color: #313131;
                 aspect-ratio: 10 / 7;
                 object-fit: cover;
                 margin-bottom: 0.5rem;
                 border-radius: var(--border-radius-md);
             }
-            .services-info-title {
+            .Services-infoTitle {
                 font-size: var(--font-size-title);
                 font-weight: 500;
             }
-            .services-info-description {
+            .Services-infoDescription {
                 font-size: var(--font-size-xs);
                 color: var(--black-textBlock);
             }
@@ -468,13 +468,13 @@ body {
             gap: 0.5rem 0.5rem;
         
             
-            .project-art {
+            .InspoPanel-projectArt {
                 grid-column: 1 / -1;
                 object-fit: cover;
                 margin-bottom: 0.3rem;
                 border-radius: var(--border-radius-s);
             }
-            .project-title {
+            .InspoPanel-projectTitle {
                 min-width: 0;
                 overflow: hidden;
                 text-overflow: ellipsis;
@@ -482,7 +482,7 @@ body {
                 font-size: var(--font-size-s);
                 font-weight: 500;
             }
-            .project-type {
+            .InspoPanel-projectType {
                 grid-column: 2;
                 grid-row: 2;
                 align-self: center;
@@ -491,7 +491,7 @@ body {
                 text-transform: uppercase;
                 color: var(--black-secondary);
             }
-            .project-description {
+            .InspoPanel-projectDescription {
                 grid-column: 1 / -1;
                 font-family: var(--font-mono);
                 font-size: var(--font-size-xxs);
@@ -501,15 +501,15 @@ body {
 
         .project-sm {
             width: 11.5rem;
-            .project-art { aspect-ratio: 11 / 10; }
+            .InspoPanel-projectArt { aspect-ratio: 11 / 10; }
         }
         .project-md {
             width: 16.5rem;
-            .project-art { aspect-ratio: 4 / 3; }
+            .InspoPanel-projectArt { aspect-ratio: 4 / 3; }
         }
         .project-lg {
             width: 25rem;
-            .project-art { aspect-ratio: 16 / 10; }
+            .InspoPanel-projectArt { aspect-ratio: 16 / 10; }
         }
     }
 }
@@ -525,18 +525,18 @@ body {
 
     padding: var(--padding-page-big);
 
-    .About-profile {
+    .AboutPage-profile {
         display: flex;
         flex-direction: column;
         align-items: start;
         gap: 1rem;
 
-        .About-photo {
+        .AboutPage-photo {
             border-radius: var(--border-radius-md);
             aspect-ratio: 4 / 5;
             object-fit: cover;
         }
-        .About-badge {
+        .AboutPage-badge {
             display: flex;
             align-items: center;
             gap: 0.5rem;
@@ -548,20 +548,20 @@ body {
             box-shadow: 0 0 20px rgba(0, 0, 0, 0.15);
             border-radius: var(--border-radius-full);
 
-            .badge-dot {
+            .AboutPage-badgeDot {
                 width: 0.4rem;
                 height: 0.4rem;
                 background-color: var(--accent-color);
                 border-radius: var(--border-radius-full);
             }
-            .badge-text {
+            .AboutPage-badgeText {
                 font-family: var(--font-mono);
                 font-size: var(--font-size-xxs);
             }
         }
     }
 
-    .About-info {
+    .AboutPage-info {
         display: flex;
         flex-direction: column;
         gap: 2.5rem;
@@ -603,8 +603,8 @@ body {
             display: flex;
             gap: 0.9rem;
 
-            .job-icon,
-            .study-icon {
+            .AboutExp-jobIcon,
+            .AboutEducation-studyIcon {
                 flex: none;
                 width: 2.25rem;
                 height: 2.25rem;
@@ -612,26 +612,26 @@ body {
 
                 border-radius: var(--border-radius-full);
             }
-            .job-title,
-            .study-title {
+            .AboutExp-jobTitle,
+            .AboutEducation-studyTitle {
                 font-size: var(--font-size-s);
                 font-weight: 500;
             }
-            .job-company,
-            .study-company,
-            .job-date,
-            .study-date {
+            .AboutExp-jobCompany,
+            .AboutEducation-studyCompany,
+            .AboutExp-jobDate,
+            .AboutEducation-studyDate {
                 font-family: var(--font-mono);
                 font-size: var(--font-size-xxs);
                 color: var(--black-secondary);
             }
-            .job-date,
-            .study-date {
+            .AboutExp-jobDate,
+            .AboutEducation-studyDate {
                 opacity: 0.7;
             }
         }
 
-        .AboutColumns-wrapper {
+        .AboutPage-columns {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
             gap: 2rem;
@@ -659,11 +659,11 @@ body {
         gap: 0.5rem;
         max-width: 27rem;
 
-        .contact-description {
+        .Contact-description {
             color: var(--black-textBlock);
         }
 
-        .contact-email {
+        .Contact-email {
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -677,11 +677,11 @@ body {
             box-shadow: 0 0 20px rgba(0, 0, 0, 0.15);
             border-radius: var(--border-radius-lg);
 
-            .email-text {
+            .Contact-emailText {
                 font-size: var(--font-size-s);
                 font-weight: 500;
             }
-            .email-button {
+            .Contact-emailButton {
                 padding: 0.7rem 1rem;
                 background-color: var(--white-primary);
                 border-radius: var(--border-radius-full);
@@ -705,9 +705,9 @@ body {
             }
         }
 
-        .contact-links {
+        .Contact-links {
             margin-top: 1.5rem;
-            .contact-link {
+            .Contact-link {
                 display: flex;
                 align-items: baseline;
                 gap: 0.6rem;
@@ -715,13 +715,13 @@ body {
 
                 font-size: var(--font-size-s);
                 font-weight: 500;
-                .link-user {
+                .Contact-linkUser {
                     font-family: var(--font-mono);
                     font-size: var(--font-size-xxs);
                     font-weight: 400;
                     color: var(--black-secondary);
                 }
-                .link-arrow {
+                .Contact-linkArrow {
                     margin-left: auto;
                     font-size: var(--font-size-xs);
                 }
@@ -748,31 +748,31 @@ body {
         border-radius: var(--border-radius-xl);
 
 
-        .form-header {
+        .ContactForm-header {
             display: flex;
             flex-direction: column;
             gap: 0.2rem;
-            .form-title {
+            .ContactForm-title {
                 font-size: var(--font-size-title);
                 font-weight: 500;
             }
-            .form-subtitle {
+            .ContactForm-subtitle {
                 font-family: var(--font-mono);
                 font-size: var(--font-size-xxs);
                 color: var(--black-secondary);
             }
         }
 
-        .form-field {
+        .ContactForm-field {
             display: flex;
             flex-direction: column;
             gap: 0.4rem;
-            .form-label {
+            .ContactForm-label {
                 font-family: var(--font-mono);
                 font-size: var(--font-size-xxs);
                 color: var(--black-secondary);
             }
-            .form-input {
+            .ContactForm-input {
                 padding: 0.7rem 0.8rem;
                 background-color: var(--white-primary);
                 border: solid 1px var(--black-primary);
@@ -785,11 +785,11 @@ body {
             }
         }
 
-        .form-chips {
+        .ContactForm-chips {
             display: flex;
             flex-wrap: wrap;
             gap: 0.5rem;
-            .form-chip {
+            .ContactForm-chip {
                 position: relative;
                 padding: 0.3rem 0.7rem;
                 border: solid 1px var(--black-primary);
@@ -804,14 +804,14 @@ body {
                     cursor: pointer;
                 }
             }
-            .form-chip:has(input:checked) {
+            .ContactForm-chip:has(input:checked) {
                 background-color: var(--accent-color);
                 border-color: var(--accent-color);
                 color: var(--white-primary);
             }
         }
 
-        .form-button {
+        .ContactForm-button {
             padding: 0.9rem;
             background-color: var(--accent-color);
             border-radius: var(--border-radius-full);
@@ -836,7 +836,7 @@ body {
     font-family: var(--font-mono);
     font-size: var(--font-size-xxs);
     color: var(--black-secondary);
-    .footer-top {
+    .Footer-top {
         justify-self: end;
     }
 }
@@ -878,10 +878,10 @@ body {
     .ProjectCarousel {
         overflow: hidden;
 
-        .Project-slide {
+        .ProjectCarousel-slide {
             height: 100dvh;
 
-            .Project-img {
+            .ProjectCarousel-img {
                 width: 100%;
                 height: 100dvh;
                 max-height: none;
@@ -895,22 +895,22 @@ body {
     .Services {
         padding: var(--padding-tablet);
 
-        .servicesText-wrapper {
-            .servicesText-rotator {
+        .ServicesRotator {
+            .ServicesRotator-viewport {
                 flex: 1;            /* ocupa el espacio restante en vez del 34% fijo */
                 width: auto;
                 min-width: 0;
 
-                .servicesText-placeholder {
+                .ServicesRotator-track {
                     min-height: 2.6rem;
-                    .servicesText-line {
+                    .ServicesRotator-line {
                         white-space: nowrap;   /* cada frase en una sola línea */
                         padding: 0.6rem 0.9rem;
                     }
                 }
             }
         }
-        .services-list {
+        .Services-list {
             gap: 1.5rem;
             margin-top: 3rem;
         }
@@ -1021,7 +1021,7 @@ body {
             background: rgba(255, 255, 255, 0.6);
             box-shadow: 0 8px 30px rgba(2, 10, 18, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.9);
 
-            .menu-line {
+            .Header-menuLine {
                 display: block;
                 width: 18px;
                 height: 2px;
@@ -1074,7 +1074,7 @@ body {
                 visibility: visible;
                 transform: translateY(0);
             }
-            .Header-menu .menu-line {
+            .Header-menu .Header-menuLine {
                 &:nth-child(1) { transform: translateY(3.75px) rotate(45deg); }
                 &:nth-child(2) { transform: translateY(-3.75px) rotate(-45deg); }
             }
@@ -1086,17 +1086,17 @@ body {
     .ProjectCarousel {
         overflow: hidden;
 
-        .Project-slide {
+        .ProjectCarousel-slide {
             inset: 0;
             height: 100dvh;
 
-            .Project-img {
+            .ProjectCarousel-img {
                 width: 100%;
                 height: 100dvh;
                 max-height: none;
                 object-fit: cover;
             }
-            .Project-info {
+            .ProjectCarousel-info {
                 top: auto;
                 bottom: calc(5% + 4.38rem);
                 left: 1.2rem;
@@ -1105,7 +1105,7 @@ body {
                 border-radius: var(--border-radius-xl);
             }
         }
-        .Carousel-buttons {
+        .ProjectCarousel-buttons {
             left: 1.2rem;
             width: calc(100% - 2.4rem);
 
@@ -1118,24 +1118,24 @@ body {
         padding: var(--padding-mobile);
         gap: 0.5rem;
 
-        .servicesText-wrapper {
+        .ServicesRotator {
             flex-direction: column;
             align-items: start;
             gap: 0.2rem;
 
-            .servicesText-rotator {
+            .ServicesRotator-viewport {
                 width: 100%;
                 min-height: 0;
 
-                .servicesText-placeholder {
+                .ServicesRotator-track {
                     min-height: 2.6rem;
                 }
-                .servicesText-line {
+                .ServicesRotator-line {
                     font-size: var(--font-size-s);
                 }
             }
         }
-        .services-list {
+        .Services-list {
             grid-template-columns: 1fr;
         }
     }
@@ -1166,7 +1166,7 @@ body {
         gap: 3rem;
         padding: var(--padding-mobile);
 
-        .About-info .AboutColumns-wrapper {
+        .AboutPage-info .AboutPage-columns {
             display: grid;
             grid-template-columns: 1fr;
         }
@@ -1189,7 +1189,7 @@ body {
             padding: 1.2rem;
             border-radius: var(--border-radius-lg);
 
-            .form-input {
+            .ContactForm-input {
                 font-size: 1rem;  /* 16px: evita el zoom automático de iOS al enfocar */
             }
         }
@@ -1202,7 +1202,7 @@ body {
         padding: var(--padding-mobile);
         place-items: center;
 
-        .footer-top {
+        .Footer-top {
             display: none;
         }
     }
@@ -1244,11 +1244,11 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .Services .servicesText-wrapper .servicesText-rotator .servicesText-placeholder .servicesText-line {
+    .Services .ServicesRotator .ServicesRotator-viewport .ServicesRotator-track .ServicesRotator-line {
         animation: none;
         visibility: hidden;
     }
-    .Services .servicesText-wrapper .servicesText-rotator .servicesText-placeholder .servicesText-line:first-child {
+    .Services .ServicesRotator .ServicesRotator-viewport .ServicesRotator-track .ServicesRotator-line:first-child {
         visibility: visible; /* sin animación, se muestra solo el primero */
     }
 }

@@ -38,7 +38,7 @@
             align-items: start;
             gap: 1.5rem; 
         }
-        .ProjectData-BackButton {
+        .ProjectData-backButton {
             font-family: var(--font-mono);
             font-size: var(--font-size-xs);
             color: var(--accent-color);
@@ -60,7 +60,7 @@
                 line-height: var(--line-height-text);
                 font-weight: 400;
                 width: 90%;
-                .description-text {
+                .ProjectData-text {
                     margin-bottom: 0.8rem;
                 }
             }

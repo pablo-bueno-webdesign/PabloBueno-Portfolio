@@ -39,7 +39,7 @@ menuLink.forEach((v , i) => {
 let slideActive = 0
 
 const carousel = document.querySelector(`.ProjectCarousel`)
-const slide = carousel.querySelectorAll(`.Project-slide`)
+const slide = carousel.querySelectorAll(`.ProjectCarousel-slide`)
 const buttonLeft = carousel.querySelector(`.button-left`)
 const buttonRight = carousel.querySelector(`.button-right`)
 
@@ -84,7 +84,7 @@ buttonLeft.addEventListener(`click`, (e) => {
 
 // COPIAR EMAIL
 
-const botonCopiar = document.querySelector(`.email-button`)
+const botonCopiar = document.querySelector(`.Contact-emailButton`)
 
 const email = `pbjpablo.1998@gmail.com`
 
