@@ -1144,6 +1144,19 @@ body {
 
     .InspoPanel {
         padding: var(--padding-mobile);
+
+        .InspoPanel-wrapper {
+            gap: 4rem;
+            margin-top: 5rem;
+
+            .InspoPanel-row {
+                --row-gap: 6rem;
+            }
+
+            .project-sm { width: 9rem; }
+            .project-md { width: 14rem; }
+            .project-lg { width: 21rem; }
+        }
     }
 
     /* About */
@@ -1198,10 +1211,7 @@ body {
 
 /* ANIMACIONES */
 
-/* Marquee del panel de inspiración:
-   la fila contiene los proyectos dos veces (el JS duplica la copia).
-   Desplazar el 50% + medio gap equivale exactamente al ancho de una copia,
-   así que el salto al reiniciar la animación es invisible. */
+/* Marquee del panel de inspiración */
 @keyframes inspo-marquee {
     from { transform: translateX(0); }
     to   { transform: translateX(calc(-50% - var(--row-gap) / 3)); }
