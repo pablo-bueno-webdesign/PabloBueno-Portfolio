@@ -36,65 +36,76 @@ menuLink.forEach((v , i) => {
 
 // CARRUSEL
 
-let slideActive = 0
-
 const carousel = document.querySelector(`.ProjectCarousel`)
-const slide = carousel.querySelectorAll(`.ProjectCarousel-slide`)
-const slideImg = carousel.querySelectorAll(`.ProjectCarousel-img`)
-const slideInfo = carousel.querySelectorAll(`.ProjectCarousel-info`)
-const buttonLeft = carousel.querySelector(`.button-left`)
-const buttonRight = carousel.querySelector(`.button-right`)
 
-const pageActual = carousel.querySelector(`.button-page-actual`)
-const pageMax = carousel.querySelector(`.button-page-max`)
+/* En los html de project no hay carrusel y daba error, con esto lo soluciono */
+if( carousel ){
 
-const slideVisible = () => {
-    slide.forEach((v , i) => {
-        slide[i].classList.remove(`isActive`)
-        slideImg[i].classList.remove(`isActive`)
-        slideInfo[i].classList.remove(`isActive`)
-    })
-    slide[slideActive].classList.add(`isActive`)
-    slideImg[slideActive].classList.add(`isActive`)
-    slideInfo[slideActive].classList.add(`isActive`)
+    let slideActive = 0
 
-    /* Paginación automatica - Se añade un string para  */
-    pageActual.innerHTML = String(slideActive + 1).padStart(2, `0`)
-}
+    const slide = carousel.querySelectorAll(`.ProjectCarousel-slide`)
+    const slideImg = carousel.querySelectorAll(`.ProjectCarousel-img`)
+    const slideInfo = carousel.querySelectorAll(`.ProjectCarousel-info`)
+    const buttonLeft = carousel.querySelector(`.button-left`)
+    const buttonRight = carousel.querySelector(`.button-right`)
 
-buttonRight.addEventListener(`click`, (e) => {
+    const pageActual = carousel.querySelector(`.button-page-actual`)
+    const pageMax = carousel.querySelector(`.button-page-max`)
 
-    slideActive++
+    const slideVisible = () => {
+        slide.forEach((v , i) => {
+            slide[i].classList.remove(`isActive`)
+            slideImg[i].classList.remove(`isActive`)
+            slideInfo[i].classList.remove(`isActive`)
+        })
+        slide[slideActive].classList.add(`isActive`)
+        slideImg[slideActive].classList.add(`isActive`)
+        slideInfo[slideActive].classList.add(`isActive`)
 
-    if( slideActive >= slide.length ){
-        slideActive = 0
+        /* Paginación automatica - Se añade un string para  */
+        pageActual.innerHTML = String(slideActive + 1).padStart(2, `0`)
     }
 
-    slideVisible()
+    buttonRight.addEventListener(`click`, (e) => {
+
+        slideActive++
+
+        if( slideActive >= slide.length ){
+            slideActive = 0
+        }
+
+        slideVisible()
 
     
-})
+    })
 
-buttonLeft.addEventListener(`click`, (e) => {
+    buttonLeft.addEventListener(`click`, (e) => {
 
-    slideActive--
+        slideActive--
 
-    if( slideActive < 0 ){
-        slideActive = slide.length - 1
-    }
+        if( slideActive < 0 ){
+            slideActive = slide.length - 1
+        }
 
-    slideVisible()
+        slideVisible()
 
-})
+    })
+
+}
 
 
 // COPIAR EMAIL
 
 const botonCopiar = document.querySelector(`.Contact-emailButton`)
 
-const email = `pbjpablo.1998@gmail.com`
+/* En los html de project no hay botón de copiar contacto y daba error, con esto lo soluciono */
+if( botonCopiar ){
 
-botonCopiar.addEventListener(`click`, (e) => {
-    navigator.clipboard.writeText(email)
-    botonCopiar.innerHTML = `Copiado!`
-})
+    const email = `pbjpablo.1998@gmail.com`
+
+    botonCopiar.addEventListener(`click`, (e) => {
+        navigator.clipboard.writeText(email)
+        botonCopiar.innerHTML = `Copiado!`
+    })
+
+}
