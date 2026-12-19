@@ -40,6 +40,8 @@ let slideActive = 0
 
 const carousel = document.querySelector(`.ProjectCarousel`)
 const slide = carousel.querySelectorAll(`.ProjectCarousel-slide`)
+const slideImg = carousel.querySelectorAll(`.ProjectCarousel-img`)
+const slideInfo = carousel.querySelectorAll(`.ProjectCarousel-info`)
 const buttonLeft = carousel.querySelector(`.button-left`)
 const buttonRight = carousel.querySelector(`.button-right`)
 
@@ -49,8 +51,12 @@ const pageMax = carousel.querySelector(`.button-page-max`)
 const slideVisible = () => {
     slide.forEach((v , i) => {
         slide[i].classList.remove(`isActive`)
+        slideImg[i].classList.remove(`isActive`)
+        slideInfo[i].classList.remove(`isActive`)
     })
     slide[slideActive].classList.add(`isActive`)
+    slideImg[slideActive].classList.add(`isActive`)
+    slideInfo[slideActive].classList.add(`isActive`)
 
     /* Paginación automatica - Se añade un string para  */
     pageActual.innerHTML = String(slideActive + 1).padStart(2, `0`)
