@@ -1355,7 +1355,10 @@ body {
 
 /* VIEW TRANSITION ANIMATIONS */
 
-
+.hero-view-transition { view-transition-name: hero; }
+.mwm-view-transition { view-transition-name: mwm-img; }
+.fer-view-transition { view-transition-name: fer-img; }
+.dnd-view-transition { view-transition-name: dnd-img; }
 
 /* ANIMACIONES SCROLL DRIVEN */
 
