@@ -107,14 +107,29 @@
     // En los html de project no hay botón de copiar contacto y daba error, con esto lo soluciono
     if( botonCopiar ){
 
-        const email = `pbjpablo.1998@gmail.com`
+        // El email se lee del HTML
+        const emailText = document.querySelector(`.Contact-emailText`)
+        const textoOriginal = botonCopiar.textContent
 
-        const handleCopyClick = () => {
-            navigator.clipboard.writeText(email)
-            botonCopiar.textContent = `Copiado!`
+        // Vuelve al texto original a los 2 segundos
+        const restaurarTexto = () => {
+            botonCopiar.textContent = textoOriginal
         }
 
-        botonCopiar.addEventListener(`click`, handleCopyClick)
+        const copyEmail = () => {
+            navigator.clipboard.writeText(emailText.textContent.trim())
+                .then(() => {
+                    botonCopiar.textContent = `Copiado!`
+                })
+                .catch(() => {
+                    botonCopiar.textContent = `Error al copiar`
+                })
+                .finally(() => {
+                    setTimeout(restaurarTexto, 2500)
+                })
+        }
+
+        botonCopiar.addEventListener(`click`, copyEmail)
 
     }
 
