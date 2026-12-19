@@ -1,34 +1,37 @@
 :root {
+    /* Colores */
     --bg-color: #F5F5F5 ;
     --white-primary: #FFFFFF;
     --white-primary-50: rgba(255, 255, 255, 0.5);
-    --black-primary: #020A12;
-    --black-textBlock: #313131;
-    --black-secondary: #555555;
-    --accent-color: #A90000;
+    --black-primary: #020A12;       /* Principal titulos */
+    --black-textBlock: #313131;     /* Principal bloques texto */
+    --black-secondary: #555555;     /* Secundaria textos */
+    --accent-color: #A90000;        /* Color acento */
 
-    --border-radius-s: 8px;
-    --border-radius-md: 14px;
-    --border-radius-lg: 16px;
-    --border-radius-xl: 22px;
-    --border-radius-full: 100px;
+    /* Bordes redondeados */
+    --border-radius-s: 0.5rem;
+    --border-radius-md: 0.875rem;
+    --border-radius-lg: 1rem;
+    --border-radius-xl: 1.375rem;
+    --border-radius-full: 6.25rem;
 
-    --font-sans: 'Aspekta', system-ui, sans-serif;
-    --font-mono: 'Departure Mono', ui-monospace, monospace;
+    /* Tipografías */
+    --font-sans: 'Aspekta', system-ui, sans-serif;              /* Tipografía Principal */
+    --font-mono: 'Departure Mono', ui-monospace, monospace;     /* Tipografía Secundaria */
 
-    --font-size-xxs: 0.7rem;
-    --font-size-xs: 0.8rem;
+    /* Tamaños de texto */
     --font-size-s: 0.9rem;
     --font-size-m: 1.1rem;
     --font-size-title: 1.3rem;
     --font-size-heading: 2rem;
     --font-size-heading-sect: 4rem;
 
+    /* Interlineado y espaciados de página */
     --line-height-text: 1.5rem;
-    --padding-page: 4rem;
-    --padding-page-big: 4rem 12rem;
-    --padding-tablet: 3rem 2.5rem;
-    --padding-mobile: 2rem 1.2rem;
+    --padding-page: 4rem;                /* Laterales del Hero en desktop */
+    --padding-page-big: 4rem 12rem;      /* Secciones en desktop */
+    --padding-tablet: 3rem 2.5rem;       /* Secciones en tablet */
+    --padding-mobile: 2rem 1.2rem;       /* Secciones en móvil */
 }
 
 
@@ -53,6 +56,7 @@
 body {
     font-family: var(--font-sans);
     background-color: var(--bg-color);
+    color: var(--black-primary);
 }
 
 .Hero {
@@ -107,13 +111,13 @@ body {
         position: absolute;
         top: 5%;
         left: 5%;
-        font-size: var(--font-size-xs);
+        font-size: var(--font-size-s);
     }
     .Hero-scroll {
         position: absolute;
         bottom: 4%;
         margin: 0 auto;
-        font-size: var(--font-size-xs);
+        font-size: var(--font-size-s);
     }
 }
 
@@ -159,7 +163,7 @@ body {
         display: flex;
         gap: 1rem;
         font-family: var(--font-mono);
-        font-size: var(--font-size-xs);
+        font-size: var(--font-size-s);
         color: var(--black-secondary);
     }
 
@@ -224,7 +228,7 @@ body {
     border-radius: var(--border-radius-full);
 
     font-family: var(--font-mono);
-    font-size: var(--font-size-xxs);
+    font-size: var(--font-size-s);
 }
 
 /* Carousel */
@@ -435,7 +439,7 @@ body {
                 font-weight: 500;
             }
             .Services-infoDescription {
-                font-size: var(--font-size-xs);
+                font-size: var(--font-size-s);
                 color: var(--black-textBlock);
             }
         }
@@ -509,14 +513,14 @@ body {
                 grid-row: 2;
                 align-self: center;
                 font-family: var(--font-mono);
-                font-size: var(--font-size-xxs);
+                font-size: var(--font-size-s);
                 text-transform: uppercase;
                 color: var(--black-secondary);
             }
             .InspoPanel-projectDescription {
                 grid-column: 1 / -1;
                 font-family: var(--font-mono);
-                font-size: var(--font-size-xxs);
+                font-size: var(--font-size-s);
                 color: var(--black-secondary);
             }
         }
@@ -578,7 +582,7 @@ body {
             }
             .AboutPage-badgeText {
                 font-family: var(--font-mono);
-                font-size: var(--font-size-xxs);
+                font-size: var(--font-size-s);
             }
         }
     }
@@ -593,7 +597,7 @@ body {
         .AboutEducation-title,
         .AboutSkills-title {
             font-family: var(--font-mono);
-            font-size: var(--font-size-xxs);
+            font-size: var(--font-size-s);
             color: var(--black-secondary);
         }
 
@@ -644,7 +648,7 @@ body {
             .AboutExp-jobDate,
             .AboutEducation-studyDate {
                 font-family: var(--font-mono);
-                font-size: var(--font-size-xxs);
+                font-size: var(--font-size-s);
                 color: var(--black-secondary);
             }
             .AboutExp-jobDate,
@@ -709,7 +713,7 @@ body {
                 border-radius: var(--border-radius-full);
 
                 font-family: var(--font-mono);
-                font-size: var(--font-size-xxs);
+                font-size: var(--font-size-s);
 
                 opacity: 1;
                 transform: scale(1);
@@ -739,13 +743,13 @@ body {
                 font-weight: 500;
                 .Contact-linkUser {
                     font-family: var(--font-mono);
-                    font-size: var(--font-size-xxs);
+                    font-size: var(--font-size-s);
                     font-weight: 400;
                     color: var(--black-secondary);
                 }
                 .Contact-linkArrow {
                     margin-left: auto;
-                    font-size: var(--font-size-xs);
+                    font-size: var(--font-size-s);
                 }
             }
         }
@@ -780,7 +784,7 @@ body {
             }
             .ContactForm-subtitle {
                 font-family: var(--font-mono);
-                font-size: var(--font-size-xxs);
+                font-size: var(--font-size-s);
                 color: var(--black-secondary);
             }
         }
@@ -791,7 +795,7 @@ body {
             gap: 0.4rem;
             .ContactForm-label {
                 font-family: var(--font-mono);
-                font-size: var(--font-size-xxs);
+                font-size: var(--font-size-s);
                 color: var(--black-secondary);
             }
             .ContactForm-input {
@@ -799,7 +803,7 @@ body {
                 background-color: var(--white-primary);
                 border: solid 1px var(--black-primary);
                 border-radius: var(--border-radius-s);
-                font-size: var(--font-size-xs);
+                font-size: var(--font-size-s);
             }
             .form-textarea {
                 min-height: 6.5rem;
@@ -818,7 +822,7 @@ body {
                 border-radius: var(--border-radius-full);
 
                 font-family: var(--font-mono);
-                font-size: var(--font-size-xxs);
+                font-size: var(--font-size-s);
                 input {
                     position: absolute;
                     inset: 0;
@@ -840,7 +844,7 @@ body {
             box-shadow: 0 8px 20px rgba(169, 0, 0, 0.3);
 
             font-family: var(--font-mono);
-            font-size: var(--font-size-xs);
+            font-size: var(--font-size-s);
             color: var(--white-primary);
         }
     }
@@ -856,7 +860,7 @@ body {
     padding: var(--padding-page-big) 1rem;
 
     font-family: var(--font-mono);
-    font-size: var(--font-size-xxs);
+    font-size: var(--font-size-s);
     color: var(--black-secondary);
     .Footer-top {
         justify-self: end;
@@ -1032,7 +1036,7 @@ body {
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            gap: 6px;
+            gap: 0.375rem;
 
             width: 2.63rem;
             height: 2.63rem;
@@ -1045,7 +1049,7 @@ body {
 
             .Header-menuLine {
                 display: block;
-                width: 18px;
+                width: 1.125rem;
                 height: 2px;
                 background-color: var(--black-primary);
                 border-radius: 2px;
@@ -1097,8 +1101,8 @@ body {
                 transform: translateY(0);
             }
             .Header-menu .Header-menuLine {
-                &:nth-child(1) { transform: translateY(3.75px) rotate(45deg); }
-                &:nth-child(2) { transform: translateY(-3.75px) rotate(-45deg); }
+                &:nth-child(1) { transform: translateY(0.235rem) rotate(45deg); }
+                &:nth-child(2) { transform: translateY(-0.235rem) rotate(-45deg); }
             }
         }
     }
