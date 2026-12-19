@@ -70,6 +70,7 @@ body {
 
     font-family: var(--font-mono);
     min-height: 100vh;
+
     .Hero-wrapper {
         display: grid;
         grid-template-columns: 1fr auto 1fr;
@@ -1351,6 +1352,10 @@ body {
     animation: intro-img-scale-last 0.6s cubic-bezier(.7,.11,.3,.98) both;
     animation-delay: 2s;
 }
+
+/* VIEW TRANSITION ANIMATIONS */
+
+
 
 /* ANIMACIONES SCROLL DRIVEN */
 
