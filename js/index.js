@@ -133,4 +133,65 @@
 
     }
 
+
+    // FORMULARIO DE CONTACTO
+
+    const form = document.querySelector(`.ContactForm`)
+
+    // En los html de project no hay formulario
+    if( form ){
+
+        const nameInput = form.querySelector(`#name`)
+        const emailInput = form.querySelector(`#email`)
+        const messageInput = form.querySelector(`#message`)
+        const formMessage = form.querySelector(`.ContactForm-message`)
+
+        const showMessage = (text, isError) => {
+            formMessage.textContent = text
+            formMessage.classList.toggle(`isError`, isError)
+        }
+
+        const handleFormSubmit = (e) => {
+
+            e.preventDefault()
+
+            const name = nameInput.value.trim()
+            const email = emailInput.value.trim()
+            const message = messageInput.value.trim()
+
+            if( name === `` || email === `` || message === `` ){
+                showMessage(`Rellena nombre, email y mensaje.`, true)
+                return
+            }
+
+            if( !emailInput.checkValidity() ){
+                showMessage(`Escribe un email válido.`, true)
+                return
+            }
+
+            showMessage(`Enviando…`, false)
+
+            // Envío a Formspree sin recargar la página
+            fetch(form.action, {
+                method: `POST`,
+                body: new FormData(form),
+                headers: { Accept: `application/json` }
+            })
+                .then((response) => {
+                    if( !response.ok ){
+                        throw new Error()
+                    }
+                    showMessage(`¡Mensaje enviado! Te responderé pronto.`, false)
+                    form.reset()
+                })
+                .catch(() => {
+                    showMessage(`No se ha podido enviar. Prueba otra vez o escríbeme al email.`, true)
+                })
+
+        }
+
+        form.addEventListener(`submit`, handleFormSubmit)
+
+    }
+
 })()

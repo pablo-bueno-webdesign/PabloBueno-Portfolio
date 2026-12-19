@@ -544,19 +544,19 @@
                 </div>
             </div>
 
-            <form class="ContactForm" action="" method="">
+            <form class="ContactForm" action="https://formspree.io/f/mdezlqgd" method="post" novalidate>
                 <div class="ContactForm-header">
                     <h3 class="ContactForm-title">Escríbeme</h3>
                 </div>
 
                 <div class="ContactForm-field">
                     <label class="ContactForm-label" for="name">Nombre</label>
-                    <input class="ContactForm-input" type="text" id="name" name="name" placeholder="Nombre Apellido">
+                    <input class="ContactForm-input" type="text" id="name" name="name" placeholder="Nombre Apellido" autocomplete="name" required>
                 </div>
 
                 <div class="ContactForm-field">
                     <label class="ContactForm-label" for="email">Email</label>
-                    <input class="ContactForm-input" type="email" id="email" name="email" placeholder="tu@email.com">
+                    <input class="ContactForm-input" type="email" id="email" name="email" placeholder="tu@email.com" autocomplete="email" required>
                 </div>
 
                 <div class="ContactForm-field">
@@ -572,10 +572,13 @@
 
                 <div class="ContactForm-field">
                     <label class="ContactForm-label" for="message">Mensaje</label>
-                    <textarea class="ContactForm-input form-textarea" id="message" name="message" placeholder="Cuéntame un poco sobre tu proyecto…"></textarea>
+                    <textarea class="ContactForm-input form-textarea" id="message" name="message" placeholder="Cuéntame un poco sobre tu proyecto…" required></textarea>
                 </div>
 
                 <button class="ContactForm-button" type="submit" aria-label="Enviar mensaje">Enviar mensaje|</button>
+
+                <!-- Mensaje de error o confirmación -->
+                <p class="ContactForm-message" aria-live="polite"></p>
             </form>
 
         </section>
