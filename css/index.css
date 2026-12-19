@@ -83,6 +83,11 @@ body {
         .Hero-name{
             justify-self: end;
             min-width: 15.63rem;
+            /* Logo en svg inline: ocupa todo el ancho y mantiene la proporción */
+            .Hero-name-logo {
+                width: 100%;
+                height: auto;
+            }
         }
         .Hero-anim {
             position: relative;
@@ -171,6 +176,7 @@ body {
     .Header-logo {
         /* border: solid 1px red; */
         width: 8rem;
+        height: auto;
         max-height: 50%;
     }
     .Header-button{
@@ -1373,10 +1379,10 @@ body {
 .hero-anim-img { 
     animation: intro-img-scale-all 1.2s cubic-bezier(.7,.11,.3,.98) both;
 }
-.hero-anim-img:nth-child(1) { animation-delay: 0.2s; }
-.hero-anim-img:nth-child(2) { animation-delay: 0.8s; }
-.hero-anim-img:nth-child(3) { animation-delay: 1.4s; }
-.hero-anim-img:nth-child(4) { 
+.Hero-anim picture:nth-child(1) .hero-anim-img { animation-delay: 0.2s; }
+.Hero-anim picture:nth-child(2) .hero-anim-img { animation-delay: 0.8s; }
+.Hero-anim picture:nth-child(3) .hero-anim-img { animation-delay: 1.4s; }
+.Hero-anim picture:nth-child(4) .hero-anim-img { 
     animation: intro-img-scale-last 0.6s cubic-bezier(.7,.11,.3,.98) both;
     animation-delay: 2s;
 }

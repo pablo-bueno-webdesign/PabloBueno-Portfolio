@@ -29,11 +29,19 @@ h1 , h2 , h3 , h4 , h5 , h6 , strong , em , mark, pre, code{
 mark{
     background-color:transparent;
 }
-picture , img, video , iframe {
+img, video , iframe {
     display: block;
     max-width: 100%;
     width: 100%;
     height: initial;
+}
+/* picture no genera caja: la img se maqueta como si no estuviera dentro */
+picture{
+    display: contents;
+}
+/* source tampoco, para que no cuente como celda en grid o flex */
+source{
+    display: none;
 }
 svg{
     display: block;
