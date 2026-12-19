@@ -312,7 +312,7 @@ body {
             min-width: 3.13rem;
             min-height: 3.13rem;
             transform: scale(1);
-            transition: all 0.1s ease-in-out;
+            transition: opacity 0.1s ease-in-out, transform 0.1s ease-in-out;
             &:hover {
                 opacity: 0.9;
                 transform: scale(1.1);
@@ -320,7 +320,7 @@ body {
             &:active {
                 opacity: 0.9;
                 transform: scale(1);
-                transition: all 0.05s ease-in-out;
+                transition: opacity 0.05s ease-in-out, transform 0.05s ease-in-out;
             }
         }
         .button-page-wrapper {
@@ -355,7 +355,7 @@ body {
     pointer-events: auto;
     filter: blur(0px);
     transform: scale(1);
-    transition: all 0.4s ease, filter 0.7s ease, transform 0.6s ease;
+    transition: opacity 0.4s ease, filter 0.7s ease, transform 0.6s ease;
 }
 
 .ProjectCarousel-info {
@@ -717,7 +717,7 @@ body {
 
                 opacity: 1;
                 transform: scale(1);
-                transition: all 0.1s ease;
+                transition: opacity 0.1s ease, transform 0.1s ease;
 
                 &:hover {
                     opacity: 0.5;
@@ -726,7 +726,7 @@ body {
                 &:active {
                     opacity: 1;
                     transform: scale(1);
-                    transition: all 0.05s ease;
+                    transition: opacity 0.05s ease, transform 0.05s ease;
                 }
             }
         }
