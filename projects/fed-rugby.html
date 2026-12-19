@@ -8,8 +8,9 @@
     <link rel="stylesheet" href="../css/project.css">
     <link rel="stylesheet" href="../css/transitions.css">
     <link rel="icon" type="image/x-icon" href="../assets/logos/web-icon.ico">
-    <link rel="preload" href="assets/fonts/Aspekta/AspektaVF.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="assets/fonts/DepartureMono-1.500/DepartureMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../assets/fonts/Aspekta/AspektaVF.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../assets/fonts/DepartureMono-1.500/DepartureMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
+    <script src="../js/index.js" defer></script>
     <title>Pablo Bueno  - Digital Design, Web Design</title>
 </head>
 <body>
@@ -28,12 +29,12 @@
                 <li class="Header-separator"><span>·</span></li>
                 <li><a class="Header-link" href="../index.html#AboutPage">Sobre mí</a></li>
                 <!-- Solo visible en el menú móvil -->
-                <li class="Header-link Header-item-mobile"><a href="../index.html#contact">Contacto</a></li>
+                <li class="Header-item-mobile"><a class="Header-link" href="../index.html#contact">Contacto</a></li>
             </ul>
         </nav>
 
         <!-- BOTON CONTACTO / Desktop -->
-        <a href="#contact" class="Header-button">Contacto|</a>
+        <a href="../index.html#contact" class="Header-button">Contacto|</a>
 
         <!-- Botón hamburguesa / Mobile -->
         <button class="Header-menu" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="HeaderNav">
@@ -42,6 +43,7 @@
         </button>
 
     </header>
+
     
     <main>
 
@@ -101,8 +103,6 @@
         <!-- / PROJECT DETAILS - FER -->
 
     </main>
-
-    <script src="../js/header.js" defer></script>
 </body>
 </html>
 

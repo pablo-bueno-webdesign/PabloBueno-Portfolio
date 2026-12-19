@@ -320,7 +320,7 @@ body {
             }
         }
         .button-page-wrapper {
-            font-size: var(--font-size-xxs);
+            font-size: var(--font-size-s);
             padding: 0.6rem 1.2rem;
 
         }
@@ -1092,6 +1092,10 @@ body {
                 height: 100dvh;
                 max-height: none;
                 object-fit: cover;
+            }
+            /* Rugby: centrar el cartel izquierdo del mockup */
+            .ProjectCarousel-img--fer {
+                object-position: 20% center;
             }
             .ProjectCarousel-info {
                 top: auto;
