@@ -81,16 +81,14 @@ body {
         }
         .Hero-anim {
             position: relative;
-            background-color: #555555;
             width: 18.75rem;
             aspect-ratio: 1/1;
-            border-radius: var(--border-radius-md);
-            overflow: hidden;
             .hero-anim-img {
                 position: absolute;
                 inset: 0;
                 width: 100%;
                 height: 100%;
+                border-radius: var(--border-radius-md);
                 object-fit: cover;
             }
         }
@@ -402,7 +400,6 @@ body {
             flex-direction: column;
             gap: 0.5rem;
             .Services-img {
-                background-color: #313131;
                 aspect-ratio: 10 / 7;
                 object-fit: cover;
                 margin-bottom: 0.5rem;
@@ -424,7 +421,7 @@ body {
 /* Inspo panel */
 
 .InspoPanel {
-    overflow: hidden;
+    overflow: clip; /* clip y no hidden: hidden crea un contenedor de scroll y rompe las animaciones con view() */
     padding: var(--padding-page-big);
 
     .InspoPanel-description {
@@ -1209,9 +1206,258 @@ body {
 }
 
 
-/* ANIMACIONES */
+/* ANIMACIONES DE ENTRADA HERO */
+
+@keyframes intro-logo {
+    from { 
+        opacity: 0; 
+        filter: blur(20px);
+        transform: scale(1.1);
+    }
+    to   { 
+        opacity: 1; 
+        filter: blur(0px);
+        transform: none;
+    }
+}
+
+@keyframes intro-portfolio {
+    from { 
+        opacity: 0; 
+        filter: blur(10px);
+        transform: translateY(-100%);
+    }
+    to   { 
+        opacity: 1; 
+        filter: blur(0px);
+        transform: none;
+    }
+}
+
+@keyframes intro-scroll {
+    from { 
+        opacity: 0; 
+        filter: blur(10px);
+        transform: translateY(100%);
+    }
+    to   { 
+        opacity: 1; 
+        filter: blur(0px);
+        transform: none;
+    }
+}
+
+@keyframes intro-jobs {
+    from { 
+        opacity: 0; 
+        filter: blur(10px);
+        transform: translateY(100%);
+    }
+    to   { 
+        opacity: 1; 
+        filter: blur(0px);
+        transform: none;
+    }
+}
+
+@keyframes intro-img-scale-all {
+    0% { 
+        opacity: 0; 
+        filter: blur(10px);
+        transform: scale(0); }
+    51%   { 
+        opacity: 1;
+        filter: blur(0px);
+        transform: scale(1); 
+    }
+    100% {
+        opacity: 0;    
+    }
+}
+@keyframes intro-img-scale-last {
+    0% { 
+        opacity: 0; 
+        filter: blur(10px);
+        transform: scale(0); }
+    100%   { 
+        opacity: 1;
+        filter: blur(0px);
+        transform: scale(1); 
+    }
+}
+
+.Hero-name {
+    animation: intro-logo 1s ease-in-out both;
+}
+
+.Hero-decription {
+    animation: intro-portfolio 1s ease both;
+    animation-delay: 0.5s;
+}
+.Hero-scroll  {
+    animation: intro-scroll 1s ease both;
+    animation-delay: 0.7s;
+}
+
+.Hero-job:nth-child(1) { 
+    animation: intro-jobs 1s ease both;
+    animation-delay: 0.6s; 
+}
+.Hero-job:nth-child(2) { 
+    animation: intro-jobs 1s ease both;
+    animation-delay: 0.9s; 
+}
+
+.hero-anim-img { 
+    animation: intro-img-scale-all 1.2s cubic-bezier(.7,.11,.3,.98) both;
+}
+.hero-anim-img:nth-child(1) { animation-delay: 0.2s; }
+.hero-anim-img:nth-child(2) { animation-delay: 0.8s; }
+.hero-anim-img:nth-child(3) { animation-delay: 1.4s; }
+.hero-anim-img:nth-child(4) { 
+    animation: intro-img-scale-last 0.6s cubic-bezier(.7,.11,.3,.98) both;
+    animation-delay: 2s;
+}
+
+/* ANIMACIONES SCROLL DRIVEN */
+
+/* Keyframes */
+
+/* Header: baja desde arriba */
+@keyframes header-in {
+    from {
+        opacity: 0;
+        filter: blur(100px);
+        transform: translateY(-150%);
+    }
+    to {
+        opacity: 1;
+        filter: none;   /* "none" y no blur(0px): cualquier filter rompe el backdrop-filter de los hijos */
+        transform: none;
+    }
+}
+
+/* Textos: entran desde la izquierda */
+@keyframes text-in {
+    from {
+        opacity: 0;
+        filter: blur(20px);
+        transform: translateX(-10%);
+    }
+    to {
+        opacity: 1;
+        filter: none;
+        transform: none;
+    }
+}
+
+/* Imágenes y vídeos: solo opacidad y blur, sin transform */
+@keyframes image-in {
+    from {
+        opacity: 0;
+        filter: blur(20px);
+    }
+    to {
+        opacity: 1;
+        filter: none;
+    }
+}
+
+@supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+
+        /* Tramo de scroll de las entradas: empieza cuando el elemento asoma
+           y termina 20vh después (igual para todos, da igual su tamaño) */
+        :root {
+            --reveal-range: entry 0% entry 20vh;
+        }
+
+        /* Header: va ligado a la salida del Hero.
+           El Header es hermano del Hero, no hijo: timeline-scope en el body
+           hace que el timeline del Hero sea visible para el Header */
+        body {
+            timeline-scope: --hero;
+        }
+
+        .Hero {
+            view-timeline-name: --hero;
+        }
+
+        .Header {
+            animation: header-in ease both;
+            animation-timeline: --hero; /* siempre DESPUÉS del shorthand animation */
+            animation-range: exit 0% exit 100%;
+        }
+
+        /* Con el menú móvil abierto se quita la animación para que
+           el backdrop-filter del desplegable funcione */
+        .Header.isActive {
+            animation: none;
+        }
+
+        /* Textos */
+        .Services-title,
+        .ServicesRotator,
+        .Services-infoTitle,
+        .Services-infoDescription,
+        .Services-tag,
+        .Services-img,
+
+        .InspoPanel-title,
+        .InspoPanel-description,
+
+        .AboutPage-badge,
+        .AboutHeader-title,
+        .AboutHeader-subtitle,
+        .AboutHeader-role,
+        .AboutHeader-bio,
+        .AboutExp-title,
+        .AboutExp-jobInfoWrapper,
+        .AboutEducation-title,
+        .AboutEducation-studyInfoWrapper,
+        .AboutSkills-title,
+        .AboutSkills-item,
+
+        .Contact-title,
+        .Contact-description,
+        .Contact-email,
+        .Contact-link,
+        .ContactForm,
+
+        .Footer-copy,
+        .Footer-local,
+        .Footer-top {
+            animation: text-in ease both;
+            animation-timeline: view();
+            animation-range: var(--reveal-range);
+        }
+
+        /* Imágenes y vídeos */
+        .Services-img,
+        .InspoPanel-projectArt,   /* vídeos e imágenes uno a uno (no las filas: ya llevan el marquee) */
+        .AboutPage-photo,
+        .AboutExp-jobIcon,
+        .AboutEducation-studyIcon {
+            animation: image-in ease both;
+            animation-timeline: view();
+            animation-range: var(--reveal-range);
+        }
+
+        /* El footer está al final de la página y no puede subir 20vh:
+           su entrada termina cuando está entero en pantalla */
+        .Footer-copy,
+        .Footer-local,
+        .Footer-top {
+            animation-range: entry 0% entry 100%;
+        }
+    }
+}
+
+
+/* ANIMACIONES EN LOOP */
 
 /* Marquee del panel de inspiración */
+
 @keyframes inspo-marquee {
     from { transform: translateX(0); }
     to   { transform: translateX(calc(-50% - var(--row-gap) / 3)); }
@@ -1223,17 +1469,7 @@ body {
     }
 }
 
-/* Animacion del texto servides 1 */
-/* @keyframes services-rotate {
-    0%   { opacity: 0; transform: translateY(0.6em); }  
-    5%   { opacity: 1; transform: translateY(0); }
-    28%  { opacity: 1; transform: translateY(0); }      
-    33%  { opacity: 0; transform: translateY(-0.6em); } 
-    100% { opacity: 0; transform: translateY(-0.6em); }
-} */
-
-
-/* Animacion del texto servides 2 */
+/* Animacion de rotacion del texto services */
 
 @keyframes services-rotate {
     0%   { clip-path: inset(0 100% 0 0); } 
