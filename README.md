@@ -46,15 +46,14 @@ Los estilos se basan en variables CSS definidas en `:root` ([`css/index.css`](cs
 
 ![Paleta de colores](assets/readme/colores.png)
 
-| | Token | Valor | Uso |
-| :---: | --- | --- | --- |
-| ![#F5F5F5](https://placehold.co/20x20/F5F5F5/F5F5F5.png) | `--bg-color` | `#F5F5F5` | Fondo de página |
-| ![#FFFFFF](https://placehold.co/20x20/FFFFFF/FFFFFF.png) | `--white-primary` | `#FFFFFF` | Botones, bordes y textos sobre color |
-| ![#020A12](https://placehold.co/20x20/020A12/020A12.png) | `--black-primary` | `#020A12` | Títulos y texto principal |
-| ![#313131](https://placehold.co/20x20/313131/313131.png) | `--black-textBlock` | `#313131` | Bloques de texto |
-| ![#555555](https://placehold.co/20x20/555555/555555.png) | `--black-secondary` | `#555555` | Textos secundarios |
-| ![#A90000](https://placehold.co/20x20/A90000/A90000.png) | `--accent-color` | `#A90000` | Color de acento |
-| — | `--white-primary-50` | `rgba(255,255,255,.5)` | Cajas con efecto cristal |
+| Token | Valor | Uso |
+| --- | --- | --- |
+| `--bg-color` | `#F5F5F5` | Fondo de página |
+| `--white-primary` | `#FFFFFF` | Botones, bordes y textos sobre color |
+| `--black-primary` | `#020A12` | Títulos y texto principal |
+| `--black-textBlock` | `#313131` | Bloques de texto |
+| `--black-secondary` | `#555555` | Textos secundarios |
+| `--accent-color` | `#A90000` | Color de acento |
 
 ### Tipografía
 
