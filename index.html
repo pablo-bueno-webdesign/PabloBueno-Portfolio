@@ -10,7 +10,7 @@
     <link rel="preload" href="assets/fonts/Aspekta/AspektaVF.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="assets/fonts/DepartureMono-1.500/DepartureMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
     
-    <script src="js/index.js" defer></script>
+    <script src="js/index.js" defer blocking="render"></script>
 
     <title>Pablo Bueno - Digital Design, Web Design</title>
 
@@ -52,7 +52,7 @@
                 </svg>
             </h1>
             <div class="Hero-anim">
-                <!-- Animación: Loop de imagenes de scale 0 a scale 1 - Idea de hacer algo visualmente más llamativo y técnico (IA?) -->
+                <!-- Animación: las imágenes aparecen una tras otra escalando de 0 a 1 -->
                 <picture>
                     <source srcset="./assets/images/hero/donde-estas-montana.avif" type="image/avif">
                     <img class="hero-anim-img" src="./assets/images/hero/donde-estas-montana.jpg" alt="Escena montaña" title="Montaña">
@@ -100,7 +100,7 @@
             </svg>
         </a>
 
-        <!-- MENU NEVEGACIÓN -->
+        <!-- MENÚ NAVEGACIÓN -->
         <nav class="Header-nav" id="HeaderNav" aria-label="Navegación principal">
             <ul class="Header-list">
                 <li><a class="Header-link" href="#services" title="Ir a Trabaja conmigo">Trabaja conmigo</a></li>
@@ -131,7 +131,7 @@
         <div class="ProjectCarouselPin"> <!-- Este pin sirve para que al hacer scroll se quede fija la sección -->
             <div class="ProjectCarousel" id="ProjectCarousel">
 
-                <section class="ProjectCarousel-slide isActive">
+                <section class="ProjectCarousel-slide isActive" id="music-wave-mag">
                     <picture>
                         <source srcset="./assets/images/music-wave-mag/mwm-mockup-landing-page.avif" type="image/avif">
                         <img class="ProjectCarousel-img mwm-view-transition isActive" src="./assets/images/music-wave-mag/mwm-mockup-landing-page.jpg" alt="Mockup landing page" title="Landing page">
@@ -146,7 +146,7 @@
 
                 </section>
 
-                <section class="ProjectCarousel-slide">
+                <section class="ProjectCarousel-slide" id="fed-rugby">
                     <picture>
                         <source srcset="./assets/images/federacion-esp-rugby/fer-mockup-mupi-kiosko.avif" type="image/avif">
                         <img class="ProjectCarousel-img ProjectCarousel-img--fer fer-view-transition" src="./assets/images/federacion-esp-rugby/fer-mockup-mupi-kiosko.jpg" alt="Mockup mupi kiosko" title="Mupi kiosko">
@@ -161,7 +161,7 @@
 
                 </section>
 
-                <section class="ProjectCarousel-slide">
+                <section class="ProjectCarousel-slide" id="donde-estas">
                     <picture>
                         <source srcset="./assets/images/donde-estas/donde-estas-montana.avif" type="image/avif">
                         <img class="ProjectCarousel-img dnd-view-transition" src="./assets/images/donde-estas/donde-estas-montana.jpg" alt="Escena montaña" title="Montaña">

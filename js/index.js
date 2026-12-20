@@ -69,7 +69,7 @@
             slideImgs[slideActive].classList.add(`isActive`)
             slideInfos[slideActive].classList.add(`isActive`)
 
-            // Paginación automatica - Se añade un string para
+            // Paginación automática: se pasa a string para añadir un 0 delante (01, 02, 03)
             pageActual.textContent = String(slideActive + 1).padStart(2, `0`)
         }
 
@@ -97,6 +97,16 @@
 
             slideVisible()
 
+        }
+
+        // Al volver desde un proyecto (index.html#id-del-proyecto) se abre su slide.
+        // Se hace antes del primer pintado para que la view transition
+        // lleve la imagen a su slide visible y no haya salto.
+        const slideFromHash = [...slides].findIndex((slide) => `#${slide.id}` === location.hash)
+
+        if( slideFromHash !== -1 ){
+            slideActive = slideFromHash
+            slideVisible()
         }
 
         buttonRight.addEventListener(`click`, handleNextClick)

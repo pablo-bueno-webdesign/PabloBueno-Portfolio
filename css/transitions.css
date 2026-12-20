@@ -34,7 +34,7 @@
     object-fit: cover;
 }
 
-/* PA QUE NO SE DUPLIQUEN LAS IMG EN LA TRANSICION */
+/* EVITA QUE LAS IMÁGENES SE DUPLIQUEN EN LA TRANSICIÓN */
 
 ::view-transition-old(mwm-img),
 ::view-transition-old(fer-img),
@@ -56,7 +56,7 @@
 }
 
 
-/* ELIMINA LA ANIMACION :( - ACCESIBILIDAD...  */
+/* SIN ANIMACIÓN SI EL USUARIO TIENE ACTIVADO "REDUCIR MOVIMIENTO" */
 
 @media (prefers-reduced-motion: reduce) {
     :root::view-transition-group(*),
