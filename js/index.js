@@ -253,4 +253,31 @@
 
     }
 
+
+    // RELOJ DEL FOOTER (hora local de Madrid)
+
+    const footerClock = document.querySelector(`.Footer-local`)
+
+    // En los html de project no hay reloj
+    if( footerClock ){
+
+        // Siempre la hora de Madrid, aunque quien visite la web esté en otro país
+        const madridTime = new Intl.DateTimeFormat(`es-ES`, {
+            timeZone: `Europe/Madrid`,
+            hour: `2-digit`,
+            minute: `2-digit`
+        })
+
+        // Escribe "Madrid · HH:MM"
+        const updateClock = () => {
+            footerClock.textContent = `Madrid · ${madridTime.format(new Date())}`
+        }
+
+        updateClock()
+
+        // Se comprueba cada segundo para que el minuto cambie a tiempo
+        setInterval(updateClock, 1000)
+
+    }
+
 })()
