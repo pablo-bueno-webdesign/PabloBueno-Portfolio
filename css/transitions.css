@@ -1,3 +1,5 @@
+/* TRANSICIÓN ENTRE PÁGINAS */
+
 @view-transition {
     navigation: auto;
 }

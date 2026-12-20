@@ -1,5 +1,7 @@
 
 
+/* PROJECT DETAILS */
+
 .ProjectDetails {
     position: fixed;
     display: flex;
@@ -10,6 +12,7 @@
     padding: 1rem 1rem;
     box-sizing: content-box;
 
+    /* Caja con efecto cristal de los dos bloques */
     .Project-style {
         background: var(--white-primary-50);
         border: solid 1px var(--white-primary);
@@ -20,6 +23,7 @@
         padding: 1rem;
     }
 
+    /* Bloque de texto (izquierda) */
     .ProjectData {
         display: flex;
         flex-direction: column;
@@ -67,6 +71,7 @@
         }
     }
 
+    /* Cliente y año */
     .ProjectMetadata {
         display: flex;
         gap: 2.5rem;
@@ -80,6 +85,7 @@
         }
     }
     
+    /* Galería de imágenes (derecha) */
     .ProjectGallery {
         display: grid;
         grid-template-columns: repeat(2, 1fr);

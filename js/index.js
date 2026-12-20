@@ -6,12 +6,14 @@
     const menuButton = header.querySelector(`.Header-menu`)
     const menuLinks = header.querySelectorAll(`.Header-nav .Header-link`)
 
+    // Cierra el menú y deja los aria como al principio
     const menuClose = () => {
         header.classList.remove(`isActive`)
         menuButton.setAttribute(`aria-expanded`, `false`)
         menuButton.setAttribute(`aria-label`, `Abrir menú`)
     }
 
+    // Abre o cierra el menú al pulsar la hamburguesa
     const handleMenuClick = () => {
 
         const isOpen = header.classList.toggle(`isActive`)
@@ -56,6 +58,7 @@
         const pageActual = carousel.querySelector(`.button-page-actual`)
         const pageMax = carousel.querySelector(`.button-page-max`)
 
+        // Activa la slide actual (imagen y texto) y actualiza el contador
         const slideVisible = () => {
             slides.forEach((slide, i) => {
                 slide.classList.remove(`isActive`)
@@ -70,6 +73,7 @@
             pageActual.textContent = String(slideActive + 1).padStart(2, `0`)
         }
 
+        // Siguiente slide; desde la última vuelve a la primera
         const handleNextClick = () => {
 
             slideActive++
@@ -82,6 +86,7 @@
 
         }
 
+        // Slide anterior; desde la primera salta a la última
         const handlePrevClick = () => {
 
             slideActive--
@@ -111,11 +116,12 @@
         const emailText = document.querySelector(`.Contact-emailText`)
         const textoOriginal = botonCopiar.textContent
 
-        // Vuelve al texto original a los 2 segundos
+        // Vuelve al texto original a los 2,5 segundos
         const restaurarTexto = () => {
             botonCopiar.textContent = textoOriginal
         }
 
+        // Copia el email y avisa en el propio botón
         const copyEmail = () => {
             navigator.clipboard.writeText(emailText.textContent.trim())
                 .then(() => {
@@ -146,11 +152,13 @@
         const messageInput = form.querySelector(`#message`)
         const formMessage = form.querySelector(`.ContactForm-message`)
 
+        // Escribe el aviso debajo del botón; en rojo si es un error
         const showMessage = (text, isError) => {
             formMessage.textContent = text
             formMessage.classList.toggle(`isError`, isError)
         }
 
+        // Comprueba los campos y envía sin recargar la página
         const handleFormSubmit = (e) => {
 
             e.preventDefault()

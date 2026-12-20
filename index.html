@@ -34,6 +34,8 @@
 </head>
 <body>
 
+    <!-- HERO -->
+
     <section class="Hero hero-view-transition" id="Hero">
 
         <div class="Hero-wrapper">
@@ -78,6 +80,10 @@
         <span class="Hero-scroll">Scroll</span>
     </section>
 
+    <!-- / HERO -->
+
+    <!-- HEADER -->
+
     <header class="Header">
 
         <!-- LOGO PABLO BUENO -->
@@ -115,6 +121,8 @@
         </button>
 
     </header>
+
+    <!-- / HEADER -->
 
     <main>
 
@@ -260,6 +268,8 @@
         <!-- / SERVICES -->
 
     <!-- PANEL INSPIRACION -->
+    
+    <!-- Duplico cada fila 3 veces para que el efecto de marquee funcione perfectamente en pantallas grandes y pequeñas -->
 
         <section class="InspoPanel">
             <h2 class="InspoPanel-title">¿Qué me inspira?</h2>
@@ -673,6 +683,7 @@
                 </div>
             </div>
 
+            <!-- FORMULARIO -->
             <form class="ContactForm" action="https://formspree.io/f/mdezlqgd" method="post" novalidate>
                 <div class="ContactForm-header">
                     <h3 class="ContactForm-title">Escríbeme</h3>
@@ -689,7 +700,7 @@
                 </div>
 
                 <div class="ContactForm-field">
-                    <p class="ContactForm-label">Tipo de proyecto</p>
+                    <span class="ContactForm-label">Tipo de proyecto</span>
                     <div class="ContactForm-chips">
                         <label class="ContactForm-chip" for="web">      <input type="radio" id="web" name="projectType" value="web" checked>Web</label>
                         <label class="ContactForm-chip" for="branding"> <input type="radio" id="branding" name="projectType" value="branding">Branding</label>
@@ -707,7 +718,7 @@
                 <button class="ContactForm-button" type="submit" aria-label="Enviar mensaje">Enviar mensaje|</button>
 
                 <!-- Mensaje de error o confirmación -->
-                <p class="ContactForm-message" aria-live="polite"></p>
+                <span class="ContactForm-message" aria-live="polite"></span>
             </form>
 
         </section>
@@ -715,6 +726,8 @@
         <!-- / CONTACTO -->
 
     </main>
+
+    <!-- FOOTER -->
 
     <footer class="Footer">
         <p class="Footer-copy">© 2026 Pablo Bueno</p>

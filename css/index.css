@@ -35,6 +35,8 @@
 }
 
 
+/* FUENTES */
+
 @font-face {
   font-family: 'Aspekta';
   /* src: url('assets/fonts/Aspekta/AspektaVF.woff2') format('woff2'); */
@@ -53,11 +55,15 @@
 }
 
 
+/* BODY */
+
 body {
     font-family: var(--font-sans);
     background-color: var(--bg-color);
     color: var(--black-primary);
 }
+
+/* HERO */
 
 .Hero {
     background-color: var(--bg-color);
@@ -126,6 +132,8 @@ body {
         font-size: var(--font-size-s);
     }
 }
+
+/* HEADER */
 
 .Header {
     position: fixed;
@@ -196,6 +204,44 @@ body {
         backdrop-filter: blur(9px);
         box-shadow: 0 8px 30px rgba(2, 10, 18, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.9);
 
+    }
+
+    /* Hover / Active: links (logo incluido), botón Contacto y hamburguesa */
+    .Header-link,
+    .Header-button,
+    .Header-menu {
+        transform: scale(1);
+        transition: opacity 0.15s ease, color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+
+        &:active {
+            transform: scale(0.95);
+            transition: opacity 0.05s ease, color 0.05s ease, background-color 0.05s ease, box-shadow 0.05s ease, transform 0.05s ease;
+        }
+    }
+    .Header-link {
+        display: inline-block;
+    }
+
+    @media (hover: hover) {
+        .Header-link:hover {
+            color: var(--black-primary);
+            opacity: 0.6;
+        }
+        .Header-button:hover,
+        .Header-menu:hover {
+            background-color: var(--white-primary);
+            box-shadow: 0 8px 30px rgba(2, 10, 18, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+            transform: scale(1.04);
+        }
+    }
+
+    .Header-link:active {
+        opacity: 0.4;
+    }
+    .Header-button:active,
+    .Header-menu:active {
+        background-color: var(--white-primary);
+        box-shadow: 0 4px 12px rgba(2, 10, 18, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9);
     }
 }
 
@@ -320,9 +366,11 @@ body {
             min-height: 3.13rem;
             transform: scale(1);
             transition: opacity 0.1s ease-in-out, transform 0.1s ease-in-out;
-            &:hover {
-                opacity: 0.9;
-                transform: scale(1.1);
+            @media (hover: hover) {
+                &:hover {
+                    opacity: 0.9;
+                    transform: scale(1.1);
+                }
             }
             &:active {
                 opacity: 0.9;
@@ -457,7 +505,7 @@ body {
 /* Inspo panel */
 
 .InspoPanel {
-    overflow: clip; /* clip y no hidden: hidden crea un contenedor de scroll y rompe las animaciones con view() */
+    overflow: clip; /* uso el clip porque hidden crea un contenedor de scroll y rompe las animaciones */
     padding: var(--padding-page-big);
 
     .InspoPanel-description {
@@ -489,9 +537,11 @@ body {
             --marquee-duration: 36s;
         }
 
-        /* se para al pasar el ratón por encima */
-        .InspoPanel-row:hover {
-            animation-play-state: paused;
+        /* se para la linea del marque al hacer hover */
+        @media (hover: hover) {
+            .InspoPanel-row:hover {
+                animation-play-state: paused;
+            }
         }
 
         .InspoPanel-project {
@@ -722,18 +772,21 @@ body {
                 font-family: var(--font-mono);
                 font-size: var(--font-size-s);
 
-                opacity: 1;
+                box-shadow: 0 8px 30px rgba(2, 10, 18, 0.06);
                 transform: scale(1);
-                transition: opacity 0.1s ease, transform 0.1s ease;
+                transition: box-shadow 0.15s ease, transform 0.15s ease;
 
-                &:hover {
-                    opacity: 0.5;
-                    transform: scale(0.95);
+                /* Mismo estilo que el botón Contacto del header */
+                @media (hover: hover) {
+                    &:hover {
+                        box-shadow: 0 8px 30px rgba(2, 10, 18, 0.12);
+                        transform: scale(1.04);
+                    }
                 }
                 &:active {
-                    opacity: 1;
-                    transform: scale(1);
-                    transition: opacity 0.05s ease, transform 0.05s ease;
+                    box-shadow: 0 4px 12px rgba(2, 10, 18, 0.08);
+                    transform: scale(0.95);
+                    transition: box-shadow 0.05s ease, transform 0.05s ease;
                 }
             }
         }
@@ -854,18 +907,21 @@ body {
             font-size: var(--font-size-s);
             color: var(--white-primary);
 
-            opacity: 1;
             transform: scale(1);
-            transition: opacity 0.1s ease, transform 0.1s ease;
+            transition: box-shadow 0.15s ease, transform 0.15s ease;
 
-            &:hover {
-                opacity: 0.8;
-                transform: scale(0.98);
+            /* Mismo estilo que el botón Contacto del header,
+               con escala más suave porque ocupa todo el ancho */
+            @media (hover: hover) {
+                &:hover {
+                    box-shadow: 0 8px 30px rgba(169, 0, 0, 0.45);
+                    transform: scale(1.02);
+                }
             }
             &:active {
-                opacity: 1;
-                transform: scale(1);
-                transition: opacity 0.05s ease, transform 0.05s ease;
+                box-shadow: 0 4px 12px rgba(169, 0, 0, 0.35);
+                transform: scale(0.98);
+                transition: box-shadow 0.05s ease, transform 0.05s ease;
             }
         }
 
@@ -1018,6 +1074,7 @@ body {
 
 /* RESPONSIVE MOVIL */
 
+/* Hamburguesa y "Contacto" del menú: solo existen en móvil */
 .Header .Header-menu,
 .Header .Header-item-mobile {
     display: none;
