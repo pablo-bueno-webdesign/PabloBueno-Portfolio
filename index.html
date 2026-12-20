@@ -1,3 +1,16 @@
+<!--
+Descripción: portada del portfolio de Pablo Bueno, con los proyectos, los servicios y el contacto
+Estructura general:
+- Head: hojas de estilo, fuentes, script y meta tags para buscadores y redes
+- Hero
+- Header
+- Carrusel de proyectos
+- Servicios
+- Panel de inspiración
+- Sobre mí
+- Contacto
+- Footer
+-->
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -34,7 +47,10 @@
 </head>
 <body>
 
-    <!-- HERO -->
+    <!--
+        HERO
+        Descripción: presentación de la web con el logo y una muestra de los proyectos antes de empezar a hacer scroll
+    -->
 
     <section class="Hero hero-view-transition" id="Hero">
 
@@ -82,7 +98,10 @@
 
     <!-- / HERO -->
 
-    <!-- HEADER -->
+    <!--
+        HEADER
+        Descripción: navegación fija para moverse por la web y llegar rápido a contacto; en móvil se abre con el botón hamburguesa
+    -->
 
     <header class="Header">
 
@@ -126,9 +145,13 @@
 
     <main>
 
-        <!-- PROJECT CAROUSEL -->
-        
-        <div class="ProjectCarouselPin"> <!-- Este pin sirve para que al hacer scroll se quede fija la sección -->
+        <!--
+            PROJECT CAROUSEL
+            Descripción: muestra los proyectos uno a uno y lleva a la página de cada uno
+        -->
+
+        <!-- Este pin sirve para que al hacer scroll se quede fija la sección -->
+        <div class="ProjectCarouselPin">
             <div class="ProjectCarousel" id="ProjectCarousel">
 
                 <section class="ProjectCarousel-slide isActive" id="music-wave-mag">
@@ -188,9 +211,12 @@
             </div>
         </div>
             
-        <!-- /PROJECT CAROUSEL -->
+        <!-- / PROJECT CAROUSEL -->
 
-        <!-- SERVICES -->
+        <!--
+            SERVICES
+            Descripción: explica para quién diseño y qué tipo de trabajos hago
+        -->
 
         <section class="Services" id="services">
 
@@ -267,9 +293,12 @@
 
         <!-- / SERVICES -->
 
-    <!-- PANEL INSPIRACION -->
-    
-    <!-- Duplico cada fila 3 veces para que el efecto de marquee funcione perfectamente en pantallas grandes y pequeñas -->
+        <!--
+            PANEL INSPIRACION
+            Descripción: enseña los proyectos y personas que me inspiran, para mostrar mis referencias
+        -->
+
+        <!-- Duplico cada fila 3 veces para que el efecto de marquee funcione perfectamente en pantallas grandes y pequeñas -->
 
         <section class="InspoPanel">
             <h2 class="InspoPanel-title">¿Qué me inspira?</h2>
@@ -541,7 +570,10 @@
 
         <!-- / PANEL INSPIRACION -->
 
-        <!-- ABOUT PAGE -->
+        <!--
+            ABOUT PAGE
+            Descripción: presentación personal con mi foto, mi experiencia y mis habilidades
+        -->
 
         <div class="AboutPage" id="AboutPage">
 
@@ -651,7 +683,10 @@
 
         <!-- / ABOUT PAGE -->
 
-        <!-- CONTACT -->
+        <!--
+            CONTACT
+            Descripción: da el email y un formulario para que quien visite la web pueda escribirme
+        -->
 
         <section class="Contact" id="contact">
 
@@ -723,16 +758,22 @@
 
         </section>
 
-        <!-- / CONTACTO -->
+        <!-- / CONTACT -->
 
     </main>
 
-    <!-- FOOTER -->
+    <!--
+        FOOTER
+        Descripción: cierre de la página con el copyright, la hora de Madrid y un enlace para volver arriba
+    -->
 
     <footer class="Footer">
         <p class="Footer-copy">© 2026 Pablo Bueno</p>
         <p class="Footer-local">Madrid · 18:42</p>
         <a href="#Hero" class="Footer-top" title="Volver al inicio">Volver arriba ↑</a>
     </footer>
+
+    <!-- / FOOTER -->
+
 </body>
 </html>

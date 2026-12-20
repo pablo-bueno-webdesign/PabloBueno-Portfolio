@@ -1,5 +1,15 @@
-/* TRANSICIÓN ENTRE PÁGINAS */
+/*
+ * Descripción: animación al pasar de la portada a un proyecto y al volver, con la imagen del proyecto moviéndose entre las dos páginas
+ * Estructura:
+ *      - Transición entre páginas
+ *      - Animación de las imágenes
+ *      - Imágenes sin duplicar
+ *      - Reducir movimiento
+ */
 
+/*────── Transición entre páginas ──────*/
+/*  Descripción: activa las view transitions al navegar entre páginas de la web y deja el header quieto durante el cambio
+ */
 @view-transition {
     navigation: auto;
 }
@@ -13,10 +23,12 @@
         view-transition-name: none;
     }
 }
+/*────── / Transición entre páginas ──────*/
 
 
-/* ANIMACION DE TRANSICIÓN */
-
+/*────── Animación de las imágenes ──────*/
+/*  Descripción: duración y curva del movimiento de la imagen de cada proyecto, que mantiene su recorte mientras cambia de tamaño
+ */
 ::view-transition-group(mwm-img),
 ::view-transition-group(fer-img),
 ::view-transition-group(dnd-img) {
@@ -33,9 +45,11 @@
     height: 100%;
     object-fit: cover;
 }
+/*────── / Animación de las imágenes ──────*/
 
-/* EVITA QUE LAS IMÁGENES SE DUPLIQUEN EN LA TRANSICIÓN */
-
+/*────── Imágenes sin duplicar ──────*/
+/*  Descripción: se oculta la imagen de la página anterior y se muestra solo la nueva, para que no se vean las dos a la vez
+ */
 ::view-transition-old(mwm-img),
 ::view-transition-old(fer-img),
 ::view-transition-old(dnd-img) {
@@ -49,15 +63,17 @@
     animation: none;
 }
 
-
+/* El resto de la página hace un fundido más corto que la imagen para que no distraiga */
 ::view-transition-old(root),
 ::view-transition-new(root) {
     animation-duration: 0.35s;
 }
+/*────── / Imágenes sin duplicar ──────*/
 
 
-/* SIN ANIMACIÓN SI EL USUARIO TIENE ACTIVADO "REDUCIR MOVIMIENTO" */
-
+/*────── Reducir movimiento ──────*/
+/*  Descripción: sin animación si el usuario tiene activado reducir movimiento
+ */
 @media (prefers-reduced-motion: reduce) {
     :root::view-transition-group(*),
     :root::view-transition-old(*),
@@ -65,3 +81,4 @@
         animation: none;
     }
 }
+/*────── / Reducir movimiento ──────*/

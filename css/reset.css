@@ -1,5 +1,16 @@
-/* RESET */
-/* Reset CSS / Normalizar CSS */
+/*
+ * Descripción: quita los estilos que cada navegador pone por defecto, para partir de la misma base en todos
+ * Estructura:
+ *      - Raíz: tamaño de letra, scroll suave y scroll snap
+ *      - Márgenes y box-sizing
+ *      - Listas, enlaces y textos
+ *      - Imágenes, vídeos, picture y svg
+ *      - Formularios y botones
+ */
+
+/*────── Reset ──────*/
+/*  Descripción: normaliza los elementos HTML antes de aplicar los estilos de la web
+ */
 :root{
     font-size : 100% ;                  
     font-family: system-ui, sans-serif; 
@@ -62,4 +73,4 @@ button , label{
     cursor: pointer;
 }
 
-/* // RESET */
+/*────── / Reset ──────*/

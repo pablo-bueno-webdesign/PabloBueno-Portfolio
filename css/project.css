@@ -1,7 +1,18 @@
+/*
+ * Descripción: estilos de las páginas de proyecto; se cargan después de index.css, que ya da las variables y el header
+ * Estructura:
+ *      - Project details
+ *      - Responsive tablet
+ *      - Responsive móvil
+ */
 
-
-/* PROJECT DETAILS */
-
+/*────── Project details ──────*/
+/*  Descripción: dos cajas de cristal fijas en pantalla: el texto del proyecto a la izquierda y la galería a la derecha, cada una con su propio scroll
+ *  Estructura:
+ *        - Project-style (caja de cristal común)
+ *        - ProjectData: botón de volver, título, descripción y ProjectMetadata
+ *        - ProjectGallery: ProjectGallery-img y main-img
+ */
 .ProjectDetails {
     position: fixed;
     display: flex;
@@ -110,10 +121,12 @@
         }
     }
 }
+/*────── / Project details ──────*/
 
 
-/* RESPONSIVE TABLET */
-/* El header ya lo gestiona index.css (mismas media queries) */
+/*────── Responsive tablet ──────*/
+/*  Descripción: el texto pasa arriba y la galería debajo, con el scroll normal de la página
+ *//* El header ya lo gestiona index.css (mismas media queries) */
 
 @media (min-width: 721px) and (max-width: 1376px) {
 
@@ -125,7 +138,7 @@
         width: 100%;
         height: auto;
         box-sizing: border-box;
-        /* deja hueco para el header fijo (top 2vh + alto 7vh, mín. 3.125rem) */
+        /* deja hueco para el header fijo (top 2vh + alto 7vh, mínimo 3.125rem) */
         padding: calc(2vh + max(7vh, 3.125rem) + 2rem) 2.5rem 3rem;
 
         .ProjectData,
@@ -155,10 +168,12 @@
         }
     }
 }
+/*────── / Responsive tablet ──────*/
 
 
-/* RESPONSIVE MOVIL */
-
+/*────── Responsive móvil ──────*/
+/*  Descripción: todo en una columna y la galería con una imagen por fila
+ */
 @media (max-width: 720px) {
 
     .ProjectDetails {
@@ -206,3 +221,4 @@
         }
     }
 }
+/*────── / Responsive móvil ──────*/

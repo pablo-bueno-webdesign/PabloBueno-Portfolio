@@ -1,42 +1,71 @@
+/*
+ * Descripción: estilos de toda la web (portada y páginas de proyecto): variables, componentes, responsive y animaciones
+ * Estructura:
+ *      - Variables
+ *      - Fuentes
+ *      - Body
+ *      - Hero
+ *      - Header
+ *      - Estilos compartidos
+ *      - Carrusel de proyectos
+ *      - Animaciones del carrusel
+ *      - Services
+ *      - Panel de inspiración
+ *      - About
+ *      - Contact (con el formulario)
+ *      - Footer
+ *      - Responsive tablet
+ *      - Responsive móvil
+ *      - Animaciones de entrada del Hero
+ *      - View transitions
+ *      - Animaciones con scroll
+ *      - Animaciones en bucle
+ */
+
+/*────── Variables ──────*/
+/*  Descripción: colores, bordes, tipografías, tamaños y espaciados que se repiten en toda la web, para cambiarlos desde un solo sitio
+ */
 :root {
-    /* Colores */
-    --bg-color: #F5F5F5 ;
-    --white-primary: #FFFFFF;
-    --white-primary-50: rgba(255, 255, 255, 0.5);
+    /*── Colores ──*/
+    --bg-color: #F5F5F5 ;           /* Fondo de la página */
+    --white-primary: #FFFFFF;       /* Blanco de botones, bordes y textos sobre color */
+    --white-primary-50: rgba(255, 255, 255, 0.5);   /* Fondo de las cajas con efecto cristal */
     --black-primary: #020A12;       /* Principal titulos */
     --black-textBlock: #313131;     /* Principal bloques texto */
     --black-secondary: #555555;     /* Secundaria textos */
     --accent-color: #A90000;        /* Color acento */
 
-    /* Bordes redondeados */
-    --border-radius-s: 0.5rem;
-    --border-radius-md: 0.875rem;
-    --border-radius-lg: 1rem;
-    --border-radius-xl: 1.375rem;
-    --border-radius-full: 6.25rem;
+    /*── Bordes redondeados ──*/
+    --border-radius-s: 0.5rem;      /* Inputs, rotador de servicios y tarjetas de inspiración */
+    --border-radius-md: 0.875rem;   /* Imágenes */
+    --border-radius-lg: 1rem;       /* Caja del email y formulario en móvil */
+    --border-radius-xl: 1.375rem;   /* Formulario, menú móvil y cajas de proyecto */
+    --border-radius-full: 6.25rem;  /* Botones y etiquetas en forma de píldora */
 
-    /* Tipografías */
+    /*── Tipografías ──*/
     --font-sans: 'Aspekta', system-ui, sans-serif;              /* Tipografía Principal */
     --font-mono: 'Departure Mono', ui-monospace, monospace;     /* Tipografía Secundaria */
 
-    /* Tamaños de texto */
-    --font-size-s: 0.9rem;
-    --font-size-m: 1.1rem;
-    --font-size-title: 1.3rem;
-    --font-size-heading: 2rem;
-    --font-size-heading-sect: 4rem;
+    /*── Tamaños de texto ──*/
+    --font-size-s: 0.9rem;          /* Textos pequeños, etiquetas y botones */
+    --font-size-m: 1.1rem;          /* Textos medianos: oficios del Hero y descripciones de sección */
+    --font-size-title: 1.3rem;      /* Títulos de tarjetas y bloques */
+    --font-size-heading: 2rem;      /* Títulos de proyecto y rotador de servicios */
+    --font-size-heading-sect: 4rem; /* Títulos de cada sección */
 
-    /* Interlineado y espaciados de página */
-    --line-height-text: 1.5rem;
+    /*── Interlineado y espaciados de página ──*/
+    --line-height-text: 1.5rem;          /* Interlineado de los textos largos */
     --padding-page: 4rem;                /* Laterales del Hero en desktop */
     --padding-page-big: 4rem 12rem;      /* Secciones en desktop */
     --padding-tablet: 3rem 2.5rem;       /* Secciones en tablet */
     --padding-mobile: 2rem 1.2rem;       /* Secciones en móvil */
 }
+/*────── / Variables ──────*/
 
 
-/* FUENTES */
-
+/*────── Fuentes ──────*/
+/*  Descripción: carga las dos tipografías propias; con swap el texto se ve con la del sistema mientras cargan
+ */
 @font-face {
   font-family: 'Aspekta';
   src: url(../assets/fonts/Aspekta/AspektaVF.woff2) format('woff2');
@@ -52,18 +81,26 @@
   font-style: normal;
   font-display: swap;
 }
+/*────── / Fuentes ──────*/
 
 
-/* BODY */
-
+/*────── Body ──────*/
+/*  Descripción: tipografía, fondo y color de texto por defecto de toda la página
+ */
 body {
     font-family: var(--font-sans);
     background-color: var(--bg-color);
     color: var(--black-primary);
 }
+/*────── / Body ──────*/
 
-/* HERO */
-
+/*────── Hero ──────*/
+/*  Descripción: pantalla de bienvenida con el logo, las imágenes animadas y los dos oficios
+ *  Estructura:
+ *        - Hero-wrapper: Hero-name (logo), Hero-anim (imágenes) y Hero-job-wrapper
+ *        - Hero-description
+ *        - Hero-scroll
+ */
 .Hero {
     background-color: var(--bg-color);
     position: relative;
@@ -131,9 +168,16 @@ body {
         font-size: var(--font-size-s);
     }
 }
+/*────── / Hero ──────*/
 
-/* HEADER */
-
+/*────── Header ──────*/
+/*  Descripción: barra de navegación fija con efecto cristal que acompaña durante todo el scroll
+ *  Estructura:
+ *        - Header-logo
+ *        - Header-nav y Header-list (enlaces)
+ *        - Header-button (Contacto en escritorio)
+ *        - Header-menu (hamburguesa en móvil)
+ */
 .Header {
     position: fixed;
     z-index: 1;
@@ -157,6 +201,7 @@ body {
     -webkit-backdrop-filter: blur(9px);
     backdrop-filter: blur(9px);
 
+    /* Capa de cristal aparte, detrás del contenido, para que fondo, borde y sombra no afecten a los enlaces */
     &::before {
         content: "";
         position: absolute;
@@ -220,6 +265,7 @@ body {
         display: inline-block;
     }
 
+    /* Hover solo con ratón: en pantallas táctiles se quedaría marcado después de tocar */
     @media (hover: hover) {
         .Header-link:hover {
             color: var(--black-primary);
@@ -242,11 +288,15 @@ body {
         box-shadow: 0 4px 12px rgba(2, 10, 18, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9);
     }
 }
+/*────── / Header ──────*/
 
-/* MAIN */
-
-/* GENERAL STYLES */
-
+/*────── Estilos compartidos ──────*/
+/*  Descripción: estilos que se repiten en varias secciones del main, agrupados para no escribirlos dos veces
+ *  Estructura:
+ *        - Títulos de sección
+ *        - Textos de introducción
+ *        - Etiquetas (Services-tag y AboutSkills-item)
+ */
 .Services-title,
 .InspoPanel-title,
 .AboutHeader-subtitle,
@@ -281,9 +331,15 @@ body {
     font-family: var(--font-mono);
     font-size: var(--font-size-s);
 }
+/*────── / Estilos compartidos ──────*/
 
-/* Carousel */
-
+/*────── Carrusel de proyectos ──────*/
+/*  Descripción: carrusel a pantalla completa que se queda fijo mientras se hace scroll
+ *  Estructura:
+ *        - ProjectCarouselPin (contenedor alto para fijarlo)
+ *        - ProjectCarousel-slide: ProjectCarousel-img y ProjectCarousel-info
+ *        - ProjectCarousel-buttons: flechas y contador de página
+ */
 .ProjectCarouselPin {
     height: 150dvh;
     scroll-snap-align: start;
@@ -364,12 +420,14 @@ body {
             min-height: 3.13rem;
             transform: scale(1);
             transition: opacity 0.1s ease-in-out, transform 0.1s ease-in-out;
+            /* Hover solo con ratón, para que no se quede marcado en pantallas táctiles */
             @media (hover: hover) {
                 &:hover {
                     opacity: 0.9;
                     transform: scale(1.1);
                 }
             }
+            /* Al pulsar vuelve a su tamaño, con una transición más rápida para que el clic se note al momento */
             &:active {
                 opacity: 0.9;
                 transform: scale(1);
@@ -383,9 +441,11 @@ body {
         }
     }
 }
+/*────── / Carrusel de proyectos ──────*/
 
-/* CAROUSEL ANIMATIONS */
-
+/*────── Animaciones del carrusel ──────*/
+/*  Descripción: las slides están ocultas y sin clics hasta que el JS les pone isActive; así los enlaces de las slides ocultas no se pueden pulsar
+ */
 .ProjectCarousel-slide {
     opacity: 0;
     pointer-events: none;
@@ -426,8 +486,14 @@ body {
     transition: opacity 0.7s 0.2s ease, filter 0.7s 0.2s ease, transform 0.6s 0.2s ease;
 }
 
-/* SERVICES */
+/*────── / Animaciones del carrusel ──────*/
 
+/*────── Services ──────*/
+/*  Descripción: presenta para quién diseño y los servicios que ofrezco
+ *  Estructura:
+ *        - ServicesRotator: texto fijo y frases que van rotando
+ *        - Services-list: Services-info con imagen o vídeo, título, descripción y etiquetas
+ */
 .Services {
     display: flex;
     flex-direction: column;
@@ -498,10 +564,17 @@ body {
         }
     }
 }
+/*────── / Services ──────*/
 
 
-/* Inspo panel */
-
+/*────── Panel de inspiración ──────*/
+/*  Descripción: filas de tarjetas que se desplazan sin fin con mis referencias
+ *  Estructura:
+ *        - InspoPanel-description
+ *        - InspoPanel-wrapper: InspoPanel-row (cada fila)
+ *        - InspoPanel-project: projectArt, projectTitle, projectType y projectDescription
+ *        - project-sm, project-md y project-lg (tamaños de tarjeta)
+ */
 .InspoPanel {
     overflow: clip; /* uso el clip porque hidden crea un contenedor de scroll y rompe las animaciones */
     padding: var(--padding-page-big);
@@ -527,6 +600,7 @@ body {
             animation: inspo-marquee var(--marquee-duration) linear infinite;
             --marquee-duration: 30s;
         }
+        /* Cada fila con una duración distinta para que no se muevan a la vez */
         .InspoPanel-row:nth-child(2) {
             --marquee-duration: 33s;
         }
@@ -579,6 +653,7 @@ body {
             }
         }
 
+        /* Tres tamaños de tarjeta para que las filas no se vean todas iguales */
         .project-sm {
             width: 11.5rem;
             .InspoPanel-projectArt { aspect-ratio: 11 / 10; }
@@ -593,11 +668,16 @@ body {
         }
     }
 }
+/*────── / Panel de inspiración ──────*/
 
 
-
-/* About */
-
+/*────── About ──────*/
+/*  Descripción: presentación personal en dos columnas: foto a la izquierda e información a la derecha
+ *  Estructura:
+ *        - AboutPage-profile: AboutPage-photo y AboutPage-badge
+ *        - AboutPage-info: AboutHeader, AboutExp, AboutEducation y AboutSkills
+ *        - AboutPage-columns (experiencia y formación lado a lado)
+ */
 .AboutPage {
     display: grid;
     grid-template-columns: 1fr 2fr;
@@ -719,12 +799,15 @@ body {
         }
     }
 }
+/*────── / About ──────*/
 
 
-/* CONTACT-CONTAINER */
-
-/* Contact */
-
+/*────── Contact ──────*/
+/*  Descripción: sección final para escribirme, con el email a mano y un formulario
+ *  Estructura:
+ *        - Contact-info: Contact-email, botón de copiar y Contact-links
+ *        - ContactForm: campos, chips de tipo de proyecto, botón y mensaje
+ */
 .Contact {
     display: flex;
     justify-content: space-between;
@@ -812,8 +895,15 @@ body {
         }
     }
 
-    /* Form */
-
+    /*────── Form ──────*/
+    /*  Descripción: formulario de contacto con efecto cristal, como el resto de cajas de la web
+     *  Estructura:
+     *        - ContactForm-header
+     *        - ContactForm-field: ContactForm-label y ContactForm-input
+     *        - ContactForm-chips
+     *        - ContactForm-button
+     *        - ContactForm-message
+     */
     .ContactForm {
         flex-grow: 2;
         display: flex;
@@ -880,6 +970,7 @@ body {
 
                 font-family: var(--font-mono);
                 font-size: var(--font-size-s);
+                /* El radio ocupa todo el chip y es invisible: se pulsa el chip entero sin ver el círculo */
                 input {
                     position: absolute;
                     inset: 0;
@@ -887,6 +978,7 @@ body {
                     cursor: pointer;
                 }
             }
+            /* Marca el chip elegido sin JavaScript, según el radio que está seleccionado */
             .ContactForm-chip:has(input:checked) {
                 background-color: var(--accent-color);
                 border-color: var(--accent-color);
@@ -928,19 +1020,28 @@ body {
             font-size: var(--font-size-s);
             color: var(--black-primary);
             text-align: center;
+            /* Sin mensaje no ocupa espacio en el formulario */
             &:empty {
                 display: none;
             }
+            /* Los errores en color acento; la clase isError la pone el JavaScript */
             &.isError {
                 color: var(--accent-color);
             }
         }
     }
+    /*────── / Form ──────*/
 }
+/*────── / Contact ──────*/
 
 
-/* Footer */
-
+/*────── Footer ──────*/
+/*  Descripción: cierre de la página con el copyright, la hora de Madrid y el enlace para volver arriba
+ *  Estructura:
+ *        - Footer-copy
+ *        - Footer-local (reloj)
+ *        - Footer-top
+ */
 .Footer {
     display: grid;
     grid-template-columns: 1fr auto 1fr;
@@ -954,8 +1055,11 @@ body {
         justify-self: end;
     }
 }
+/*────── / Footer ──────*/
 
-/* RESPONSIVE TABLET */
+/*────── Responsive tablet ──────*/
+/*  Descripción: ajusta tamaños y huecos entre 721px y 1376px para que todo quepa sin cambiar el diseño de escritorio
+ */
 
 /* Rango acotado (721px–1376px) para que nada de aquí se cuele en móvil */
 @media (min-width: 721px) and (max-width: 1376px) {
@@ -1067,10 +1171,12 @@ body {
         padding: 3rem 2.5rem 1rem;
     }
 }
+/*────── / Responsive tablet ──────*/
 
 
-/* RESPONSIVE MOVIL */
-
+/*────── Responsive móvil ──────*/
+/*  Descripción: pasa todo a una columna y cambia la navegación por el menú hamburguesa hasta 720px
+ */
 /* Hamburguesa y "Contacto" del menú: solo existen en móvil */
 .Header .Header-menu,
 .Header .Header-item-mobile {
@@ -1183,6 +1289,7 @@ body {
             }
         }
 
+        /* Menú abierto (isActive la pone el JavaScript): se muestra el desplegable y las dos líneas forman una X */
         &.isActive {
             .Header-nav {
                 opacity: 1;
@@ -1326,10 +1433,12 @@ body {
         }
     }
 }
+/*────── / Responsive móvil ──────*/
 
 
-/* ANIMACIONES DE ENTRADA HERO */
-
+/*────── Animaciones de entrada del Hero ──────*/
+/*  Descripción: el logo, los textos y las imágenes aparecen escalonados al cargar la página para dar ritmo a la entrada
+ */
 @keyframes intro-logo {
     from { 
         opacity: 0; 
@@ -1421,6 +1530,7 @@ body {
     animation-delay: 0.7s;
 }
 
+/* Los dos oficios entran uno detrás de otro */
 .Hero-job:nth-child(1) { 
     animation: intro-jobs 1s ease both;
     animation-delay: 0.6s; 
@@ -1433,6 +1543,7 @@ body {
 .hero-anim-img { 
     animation: intro-img-scale-all 1.2s cubic-bezier(.7,.11,.3,.98) both;
 }
+/* Cada imagen empieza 0.6s después de la anterior; la última usa otra animación para quedarse visible */
 .Hero-anim picture:nth-child(1) .hero-anim-img { animation-delay: 0.2s; }
 .Hero-anim picture:nth-child(2) .hero-anim-img { animation-delay: 0.8s; }
 .Hero-anim picture:nth-child(3) .hero-anim-img { animation-delay: 1.4s; }
@@ -1440,16 +1551,20 @@ body {
     animation: intro-img-scale-last 0.6s cubic-bezier(.7,.11,.3,.98) both;
     animation-delay: 2s;
 }
+/*────── / Animaciones de entrada del Hero ──────*/
 
-/* VIEW TRANSITION ANIMATIONS */
-
+/*────── View transitions ──────*/
+/*  Descripción: el mismo nombre en la portada y en la página del proyecto hace que la imagen pase de una página a la otra
+ */
 .hero-view-transition { view-transition-name: hero; }
 .mwm-view-transition { view-transition-name: mwm-img; }
 .fer-view-transition { view-transition-name: fer-img; }
 .dnd-view-transition { view-transition-name: dnd-img; }
+/*────── / View transitions ──────*/
 
-/* ANIMACIONES SCROLL DRIVEN */
-
+/*────── Animaciones con scroll ──────*/
+/*  Descripción: el header y los contenidos entran a medida que se hace scroll; solo en navegadores compatibles y si no está activado reducir movimiento
+ */
 /* Keyframes */
 
 /* Header: baja desde arriba */
@@ -1581,10 +1696,12 @@ body {
         }
     }
 }
+/*────── / Animaciones con scroll ──────*/
 
 
-/* ANIMACIONES EN LOOP */
-
+/*────── Animaciones en bucle ──────*/
+/*  Descripción: el marquee del panel de inspiración y el rotador de servicios; las dos se paran con reducir movimiento
+ */
 /* Marquee del panel de inspiración */
 
 @keyframes inspo-marquee {
@@ -1617,3 +1734,4 @@ body {
         visibility: visible; /* sin animación, se muestra solo el primero */
     }
 }
+/*────── / Animaciones en bucle ──────*/
