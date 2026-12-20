@@ -39,7 +39,6 @@
 
 @font-face {
   font-family: 'Aspekta';
-  /* src: url('assets/fonts/Aspekta/AspektaVF.woff2') format('woff2'); */
   src: url(../assets/fonts/Aspekta/AspektaVF.woff2) format('woff2');
   font-weight: 100 900;
   font-style: normal;
@@ -119,7 +118,7 @@ body {
             font-size: var(--font-size-m);
         }
     }
-    .Hero-decription {
+    .Hero-description {
         position: absolute;
         top: 5%;
         left: 5%;
@@ -182,7 +181,6 @@ body {
     }
 
     .Header-logo {
-        /* border: solid 1px red; */
         width: 8rem;
         height: auto;
         max-height: 50%;
@@ -521,7 +519,6 @@ body {
         margin-top: 9rem;
 
         .InspoPanel-row {
-            /* background-color: greenyellow; */
             display: flex;
             align-items: center;
             --row-gap: 12rem;
@@ -1415,7 +1412,7 @@ body {
     animation: intro-logo 1s ease-in-out both;
 }
 
-.Hero-decription {
+.Hero-description {
     animation: intro-portfolio 1s ease both;
     animation-delay: 0.5s;
 }
@@ -1601,7 +1598,7 @@ body {
     }
 }
 
-/* Animacion de rotacion del texto services */
+/* Animación de rotación del texto de services */
 
 @keyframes services-rotate {
     0%   { clip-path: inset(0 100% 0 0); } 

@@ -56,7 +56,6 @@
         const buttonRight = carousel.querySelector(`.button-right`)
 
         const pageActual = carousel.querySelector(`.button-page-actual`)
-        const pageMax = carousel.querySelector(`.button-page-max`)
 
         // Activa la slide actual (imagen y texto) y actualiza el contador
         const slideVisible = () => {
@@ -209,6 +208,48 @@
         }
 
         form.addEventListener(`submit`, handleFormSubmit)
+
+    }
+
+
+    // VÍDEOS (se pausan cuando no están en pantalla)
+
+    const videos = document.querySelectorAll(`video.Services-img, video.InspoPanel-projectArt`)
+
+    // En los html de project no hay vídeos
+    if( videos.length > 0 ){
+
+        const reduceMotion = window.matchMedia(`(prefers-reduced-motion: reduce)`).matches
+
+        // Con "reducir movimiento" activado los vídeos se quedan parados
+        if( reduceMotion ){
+
+            videos.forEach((video) => {
+                video.removeAttribute(`autoplay`)
+                video.pause()
+            })
+
+        } else {
+
+            // Reproduce el vídeo al entrar en pantalla y lo pausa al salir
+            const handleVideoVisibility = (entries) => {
+                entries.forEach((entry) => {
+                    if( entry.isIntersecting ){
+                        // Si el navegador bloquea el play, el vídeo se queda parado sin dar error
+                        entry.target.play().catch(() => {})
+                    } else {
+                        entry.target.pause()
+                    }
+                })
+            }
+
+            const videoObserver = new IntersectionObserver(handleVideoVisibility, { threshold: 0.1 })
+
+            videos.forEach((video) => {
+                videoObserver.observe(video)
+            })
+
+        }
 
     }
 
