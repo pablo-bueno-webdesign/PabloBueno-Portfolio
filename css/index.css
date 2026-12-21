@@ -1700,6 +1700,24 @@ body {
         }
     }
 }
+
+/* Si en un navegador no funciona animation-timeline: view().
+   El IntersectionObserver de index.js pone isReveal (oculto) al cargar
+   e isVisible cuando el elemento entra en pantalla */
+@supports not (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+        .isReveal {
+            opacity: 0;
+            filter: blur(var(--blur-enter));
+            transition: opacity 0.8s ease, filter 0.8s ease;
+        }
+
+        .isReveal.isVisible {
+            opacity: 1;
+            filter: none;
+        }
+    }
+}
 /*────── / Animaciones con scroll ──────*/
 
 

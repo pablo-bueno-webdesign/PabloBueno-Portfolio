@@ -6,8 +6,8 @@
  *      - Carrusel de proyectos
  *      - Copiar email
  *      - Formulario de contacto
- *      - Vídeos (pausa fuera de pantalla)
  *      - Reloj del footer
+ *      - IntersectionObserver
  */
 
 "use strict";
@@ -321,6 +321,96 @@
 
         // Se comprueba cada segundo para que el minuto cambie a tiempo
         setInterval(updateClock, 1000)
+
+    }
+
+    // INTERSECTION OBSERVER
+    // Vigila los vídeos y las imágenes y avisa cuando entran o salen de la pantalla.
+    // Hace dos cosas:
+    //  1. Vídeos: se reproducen solo mientras se ven, para no gastar batería, CPU ni datos
+    //     con vídeos que nadie está mirando (con autoplay empezarían todos a la vez al cargar).
+    //  2. Aparición: en los navegadores que no tienen animation-timeline: view() (el CSS
+    //     no puede animar con el scroll) las imágenes aparecen con un fundido al entrar.
+
+    // Vídeos de servicios y vídeos e imágenes del panel de inspiración, más la foto de perfil
+    const observedItems = document.querySelectorAll(`.Services-img, .InspoPanel-projectArt, .AboutPage-photo`)
+
+    // Se pone if porque en el html de proyectos no se encuentran estos elementos y asi evitamos problemas
+    if( observedItems.length > 0 ){
+
+        // true si el usuario tiene activado "reducir movimiento" en su sistema
+        const reduceMotion = window.matchMedia(`(prefers-reduced-motion: reduce)`).matches
+
+        // true si el CSS ya anima la aparición con el scroll; entonces el JS no tiene que hacerlo
+        const cssReveal = CSS.supports(`animation-timeline: view()`)
+
+        // El fundido lo hace el JS solo si el CSS no puede y no hay "reducir movimiento"
+        const jsReveal = !cssReveal && !reduceMotion
+
+        // Con "reducir movimiento" los vídeos se quedan parados desde el principio
+        if( reduceMotion ){
+            observedItems.forEach((item) => {
+                if( item.tagName === `VIDEO` ){
+                    item.removeAttribute(`autoplay`)
+                    item.pause()
+                }
+            })
+        }
+
+        /**
+         * Se ejecuta cada vez que alguno de los elementos vigilados entra o sale de la pantalla
+         * @param  {IntersectionObserverEntry[]} entries    Elementos que han cambiado (uno o varios a la vez)
+         * @param  {IntersectionObserver}        observer   El propio observador, para dejar de vigilar
+         * @return {undefined}                              No tiene return
+         */
+        const handleVisibility = (entries, observer) => {
+            entries.forEach((entry) => {
+
+                // El elemento (vídeo o imagen) que ha cambiado
+                const item = entry.target
+                // true si es un vídeo
+                const isVideo = item.tagName === `VIDEO`
+
+                // 1. Vídeos: play al entrar, pausa al salir (salvo con "reducir movimiento")
+                if( isVideo && !reduceMotion ){
+                    if( entry.isIntersecting ){
+                        // Si el navegador bloquea el play, el vídeo se queda parado sin dar error
+                        item.play().catch(() => {})
+                    } else {
+                        item.pause()
+                    }
+                }
+
+                // 2. Aparición: al entrar se marca como visible y el CSS hace el fundido
+                if( jsReveal && entry.isIntersecting ){
+                    item.classList.add(`isVisible`)
+
+                    // Una imagen solo tiene que aparecer una vez: se deja de vigilar.
+                    // Los vídeos se siguen vigilando para poder pausarlos al salir.
+                    if( !isVideo ){
+                        observer.unobserve(item)
+                    }
+                }
+
+            })
+        }
+
+        // Observador: avisa cuando se ve al menos el 10 % del elemento (threshold: 0.1)
+        const observer = new IntersectionObserver(handleVisibility, { threshold: 0.1 })
+
+        observedItems.forEach((item) => {
+
+            // Se ocultan desde el JS y no desde el CSS: si el JS fallara, las imágenes seguirían viéndose
+            if( jsReveal ){
+                item.classList.add(`isReveal`)
+            }
+
+            // Hay que vigilar si es un vídeo (para play/pausa) o si el JS hace la aparición
+            if( item.tagName === `VIDEO` || jsReveal ){
+                observer.observe(item)
+            }
+
+        })
 
     }
 
