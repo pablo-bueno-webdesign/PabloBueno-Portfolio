@@ -10,6 +10,8 @@
  *      - Reloj del footer
  */
 
+"use strict";
+
 // Todo dentro de una función que se ejecuta sola, para no dejar variables sueltas en la página
 (() => {
 
