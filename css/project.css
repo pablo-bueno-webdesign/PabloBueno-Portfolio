@@ -27,8 +27,8 @@
     .Project-style {
         background: var(--white-primary-50);
         border: solid 1px var(--white-primary);
-        -webkit-backdrop-filter: blur(9px);
-        backdrop-filter: blur(9px);
+        -webkit-backdrop-filter: blur(var(--blur-glass));
+        backdrop-filter: blur(var(--blur-glass));
         box-shadow: 0 0 20px rgba(0, 0, 0, 0.15);
         border-radius: var(--border-radius-xl);
         padding: 1rem;

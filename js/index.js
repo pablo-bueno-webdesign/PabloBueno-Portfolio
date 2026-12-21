@@ -292,55 +292,6 @@
     }
 
 
-    // VÍDEOS (se pausan cuando no están en pantalla)
-
-    // Vídeos de servicios y del panel de inspiración
-    const videos = document.querySelectorAll(`video.Services-img, video.InspoPanel-projectArt`)
-
-    // En los html de project no hay vídeos
-    if( videos.length > 0 ){
-
-        // true si el usuario tiene activado "reducir movimiento" en su sistema
-        const reduceMotion = window.matchMedia(`(prefers-reduced-motion: reduce)`).matches
-
-        // Con "reducir movimiento" activado los vídeos se quedan parados
-        if( reduceMotion ){
-
-            videos.forEach((video) => {
-                video.removeAttribute(`autoplay`)
-                video.pause()
-            })
-
-        } else {
-
-            /**
-             * Reproduce el vídeo al entrar en pantalla y lo pausa al salir, para no gastar batería ni datos
-             * @param  {IntersectionObserverEntry[]} entries   Vídeos que han entrado o salido de la pantalla
-             * @return {undefined}                             No tiene return
-             */
-            const handleVideoVisibility = (entries) => {
-                entries.forEach((entry) => {
-                    if( entry.isIntersecting ){
-                        // Si el navegador bloquea el play, el vídeo se queda parado sin dar error
-                        entry.target.play().catch(() => {})
-                    } else {
-                        entry.target.pause()
-                    }
-                })
-            }
-
-            // Observador que avisa cuando se ve al menos el 10 % de un vídeo
-            const videoObserver = new IntersectionObserver(handleVideoVisibility, { threshold: 0.1 })
-
-            videos.forEach((video) => {
-                videoObserver.observe(video)
-            })
-
-        }
-
-    }
-
-
     // RELOJ DEL FOOTER (hora local de Madrid)
 
     // Texto del footer donde se escribe la hora
