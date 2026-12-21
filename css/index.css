@@ -1271,6 +1271,11 @@ body {
             backdrop-filter: blur(var(--blur-glass));
             box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
 
+            /* Sin soporte de backdrop-filter: fondo casi opaco para que se lea */
+            @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+                background: rgba(255, 255, 255, 0.95);
+            }
+
             /* oculto por defecto */
             opacity: 0;
             visibility: hidden;
@@ -1295,6 +1300,13 @@ body {
 
         /* Menú abierto (isActive la pone el JavaScript): se muestra el desplegable y las dos líneas forman una X */
         &.isActive {
+            /* Se quita el blur del Header: si lo tuviera, el desplegable (su hijo)
+               solo desenfocaría el interior del Header y no la página.
+               Con el menú abierto el cristal lo hace el ::before (aquí ya funciona
+               porque isActive quita la animación de scroll) */
+            -webkit-backdrop-filter: none;
+            backdrop-filter: none;
+
             .Header-nav {
                 opacity: 1;
                 visibility: visible;
